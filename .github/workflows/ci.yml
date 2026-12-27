@@ -50,4 +50,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install pip-audit==2.10.1
-      - run: python -m pip_audit -r requirements-research.txt
+      # Temporary exception: CVE-2026-137940 (Pillow ImageMath, crash on INT32_MIN / -1).
+      # No fixed release exists as of 2026-12-26 and CineMatch does not use ImageMath.
+      # Remove --ignore-vuln once a Pillow release after 13.0.0 includes
+      # python-pillow/Pillow#10641, and update the pillow pin in requirements.txt.
+      - run: python -m pip_audit -r requirements-research.txt --ignore-vuln GHSA-rr9w-vmjp-9cg9
