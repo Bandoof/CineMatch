@@ -52,7 +52,9 @@ jobs:
         if: env.CINEMATCH_QA_METADATA_ONLY != 'true' && steps.movielens.outputs.cache-hit != 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/movielens"
-          curl --fail --silent --show-error --location --retry 3 --retry-delay 15 --max-time 120 \
+          # Same CA bundle as scripts/download_movies.py: the runner's system store lacks the GroupLens root.
+          curl --cacert "$(python -m certifi)" --fail --silent --show-error --location \
+            --retry 3 --retry-delay 15 --max-time 120 \
             --output "$RUNNER_TEMP/movielens/ml-latest-small.zip" \
             https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
           echo "696d65a3dfceac7c45750ad32df2c259311949efec81f0f144fdfb91ebc9e436  $RUNNER_TEMP/movielens/ml-latest-small.zip" | sha256sum --check -
