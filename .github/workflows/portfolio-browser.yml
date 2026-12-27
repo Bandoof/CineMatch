@@ -9,7 +9,9 @@ on:
       - 'scripts/prepare_portfolio.py'
       - '.github/workflows/portfolio-browser.yml'
   push:
-    branches: ['codex/v14-*']
+    # main saves the MovieLens cache that every PR into main can restore (TD-14).
+    branches: ['codex/v14-*', main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
