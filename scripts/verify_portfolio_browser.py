@@ -82,8 +82,22 @@ def verify(
             page.on("requestfailed", lambda r: failures.append({"url": r.url, "error": r.failure}))
 
         def settled(page):
-            page.locator('[data-testid="stStatusWidget"]').wait_for(state="hidden", timeout=30000)
-            page.wait_for_timeout(500)
+            """Wait until Streamlit has been connected and idle for 500 ms without a break.
+
+            The status widget is no proof of idleness: it appears only 500 ms into a rerun.
+            """
+            page.evaluate("() => { window.qaIdleSince = null; }")
+            page.wait_for_function(
+                """() => {
+                    const app = document.querySelector('[data-testid="stApp"]');
+                    const idle = app?.getAttribute('data-test-script-state') === 'notRunning'
+                        && app.getAttribute('data-test-connection-state') === 'CONNECTED';
+                    if (!idle) { window.qaIdleSince = null; return false; }
+                    window.qaIdleSince ??= performance.now();
+                    return performance.now() - window.qaIdleSince >= 500;
+                }""",
+                timeout=60000,
+            )
 
         def open_choice(widget):
             settled(page)
@@ -103,6 +117,7 @@ def verify(
             page.get_by_role("button", name="Знайти свою історію", exact=True).wait_for(
                 timeout=60000
             )
+            settled(page)
             expect(page.get_by_text("Демо-режим · Деталі", exact=True)).to_be_visible()
             if (
                 no_artwork

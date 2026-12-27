@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — Page no longer resets during reruns
+
+- `safe_main` no longer wraps the page in `st.empty()`. Each rerun could blank the page for a moment, which closed open expanders (for example Filters & sorting after choosing a type). After an error the page reruns once and shows only the notice, as before.
+- Browser QA waits for the real Streamlit script state instead of the status widget, which appears only 500 ms into a rerun.
+
 ## Unreleased — Stage 2: reproducible ML foundation
 
 - `python -m scripts.reproduce_ml_v3` reruns the MovieLens 1M experiment in one command into `reports/ml_v3_repro.{json,md}`; the recorded `reports/ml_v3.*` stay unchanged. Popularity, Collaborative and Genres match exactly; Semantic and Adaptive after 3 ratings depend on the rebuilt Wikipedia snapshot (Adaptive − Popularity NDCG@10 [+0.0019, +0.0140], recorded [+0.0031, +0.0144]).

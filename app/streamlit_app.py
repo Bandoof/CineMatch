@@ -42,20 +42,21 @@ def safe_main(load_ui=None):
     if maintenance_active():
         notice(maintenance=True)
         return
-    surface = st.empty()
+    # A failed run hands over to a clean one, so no half-drawn page stays around the notice.
+    # Do not wrap the page in st.empty(): every rerun would blank it and close expanders.
+    if reference := st.session_state.pop("_incident", None):
+        notice(reference=reference)
+        return
     try:
         # Imports belong inside the boundary so import errors are covered too.
         module = "app.interface" if os.environ.get("CINEMATCH_UI") == "classic" and os.environ.get("CINEMATCH_MODE") != "portfolio" else "app.product_ui"
         ui = (load_ui or (lambda: importlib.import_module(module)))()
-        with surface.container():
-            ui.main()
+        ui.main()
     except Exception:
         reference = uuid.uuid4().hex[:8]
         logging.getLogger("cinematch").exception("CineMatch incident %s", reference)
-        surface.empty()
-        st.sidebar.empty()
-        with surface.container():
-            notice(reference=reference)
+        st.session_state._incident = reference
+        st.rerun()
 
 
 if __name__ == "__main__":
