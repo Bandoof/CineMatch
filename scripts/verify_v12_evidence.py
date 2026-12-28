@@ -6,6 +6,7 @@ created, so an existing report or historical benchmark cannot be overwritten.
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from src.data import ROOT
@@ -36,19 +37,34 @@ def verify(root=ROOT, data_dir=None, archive=None):
         file_digest(historical_path) == manifest["historical_report_sha256"],
         "Historical cohort evidence changed.",
     )
-    validation, test = manifest["validation_user_ids"], manifest["test_user_ids"]
-    old_validation, old_test = historical["validation_user_ids"], historical["test_user_ids"]
-    old_ids = set(old_validation) | set(old_test)
-    for name, ids in (("validation", validation), ("test", test)):
-        require(bool(ids), f"Empty {name} cohort.")
-        require(all(type(uid) is int and uid > 0 for uid in ids), f"Invalid {name} user IDs.")
-        require(len(ids) == len(set(ids)), f"Duplicate {name} user IDs.")
-        require(not set(ids) & old_ids, f"Historical users reused in {name} cohort.")
-        require(len(ids) <= config[f"maximum_{name}_users"], f"Oversized {name} cohort.")
-    require(not set(validation) & set(test), "Validation/test cohort overlap.")
-    require(len(old_ids) == manifest["old_target_user_count"], "Historical count mismatch.")
+    cohorts = [
+        (label, name, document[f"{name}_users"], document[f"{name}_user_ids_sha256"])
+        for label, document in (("v1.2", manifest), ("historical", historical))
+        for name in ("validation", "test")
+    ]
+    for label, name, count, digest in cohorts:
+        require(type(count) is int and count > 0, f"Empty {label} {name} cohort.")
+        require(
+            isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) is not None,
+            f"Invalid {label} {name} user ID digest.",
+        )
     require(
-        len(set(old_validation) & set(old_test)) == manifest["old_validation_test_overlap"],
+        len({digest for *_, digest in cohorts}) == len(cohorts),
+        "The same cohort is recorded twice.",
+    )
+    for name in ("validation", "test"):
+        require(
+            manifest[f"{name}_users"] <= config[f"maximum_{name}_users"],
+            f"Oversized {name} cohort.",
+        )
+    old_overlap = historical["validation_test_user_overlap"]
+    require(
+        historical["validation_users"] + historical["test_users"] - old_overlap
+        == manifest["old_target_user_count"],
+        "Historical count mismatch.",
+    )
+    require(
+        old_overlap == manifest["old_validation_test_overlap"],
         "Historical overlap count mismatch.",
     )
     split = manifest["split"]
@@ -88,13 +104,13 @@ def verify(root=ROOT, data_dir=None, archive=None):
         },
         "config_sha256": manifest["config_sha256"],
         "cohorts": {
-            "validation_users": len(validation),
-            "test_users": len(test),
-            "historical_target_users": len(old_ids),
+            "validation_users": manifest["validation_users"],
+            "test_users": manifest["test_users"],
+            "historical_target_users": manifest["old_target_user_count"],
             "historical_validation_test_overlap": manifest["old_validation_test_overlap"],
-            "validation_test_overlap": 0,
-            "historical_reuse": 0,
-            "scope": "Saved IDs/counts verified; eligibility and model outcomes not reevaluated.",
+            "scope": "Saved counts and ID digests verified. Reports hold no user IDs, so cohort "
+            "disjointness is checked only when scripts.prepare_research finds the users again "
+            "in the archive. Model outcomes not reevaluated.",
         },
         "historical_evidence_sha256": hashes,
         "dataset": dataset,

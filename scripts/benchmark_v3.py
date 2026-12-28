@@ -15,11 +15,12 @@ from app.recommender import Recommender
 from scripts.download_benchmark import load
 from src.catalog import canonical_catalog, latest_ratings
 from src.collaborative import BiasedMF
-from src.data import ROOT, temporal_split
+from src.data import ROOT, cohort_digest, temporal_split
 from src.evaluation import bootstrap_intervals, catalog_coverage, novelty_bits, ranking_metrics
 from src.ml_config import model_parameters
 from src.semantic import SemanticContent
 
+VALIDATION_USERS, TEST_USERS = 300, 600
 MODEL = model_parameters("benchmark_1m")  # configs/ml.json: 32 factors, 15 epochs, reg 10, seed 42
 
 
@@ -92,7 +93,7 @@ def experiment():
     movies, events, _ = canonical_catalog(movies, events)
     train, validation, test = temporal_split(events)
     print(f"1M: {len(events)} events / {events.user_id.nunique()} users / {len(movies)} films", flush=True)
-    val_users = targets(train, validation, 300)
+    val_users = targets(train, validation, VALIDATION_USERS)
     print(f"Validation new-user simulation: {len(val_users)} users", flush=True)
     engine = build(movies, train, val_users)
     grids = [(c/4, s/4, (4-c-s)/4) for c in range(5) for s in range(5-c)]
@@ -105,7 +106,7 @@ def experiment():
         trials.extend(results)
         print("Validation selected:", count, best, flush=True)
     past = pd.concat([train, validation], ignore_index=True)
-    test_users = targets(past, test, 600)
+    test_users = targets(past, test, TEST_USERS)
     print(f"Independent test: {len(test_users)} users; refitting without their histories", flush=True)
     final = build(movies, past, test_users)
     records, intervals, paired, test_rows = [], {}, {}, {}
@@ -128,7 +129,8 @@ def experiment():
         "split": {"train": len(train), "validation": len(validation), "test": len(test),
                   "train_cutoff": int(train.timestamp.max()), "validation_cutoff": int(validation.timestamp.max())},
         "validation_users": len(val_users), "test_users": len(test_users),
-        "validation_user_ids": [uid for uid, _, _ in val_users], "test_user_ids": [uid for uid, _, _ in test_users],
+        "validation_user_ids_sha256": cohort_digest(uid for uid, _, _ in val_users),
+        "test_user_ids_sha256": cohort_digest(uid for uid, _, _ in test_users),
         "validation_test_user_overlap": len({u for u, _, _ in val_users} & {u for u, _, _ in test_users}),
         "background_events": {"validation": len(engine.ratings), "test": len(final.ratings)},
         "model": {name: MODEL[name] for name in ("factors", "epochs", "regularization", "random_state")},

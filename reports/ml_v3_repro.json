@@ -525,8 +525,8 @@
     "reproduced": "7a007e1c8332982a0579efb32444408cec6655ae9e892f0ca94dd242cc33d198"
   },
   "user_ids_sha256": {
-    "validation_user_ids": "1dcf6c4804dce37e5d2e5d915fd7cc5d1f12c5e966914dac759115362213afbd",
-    "test_user_ids": "f8ea7199d512b91793c695c7d2850392cc8a29ac3b5df2a70aeb2c2563b6c5b9"
+    "validation_user_ids": "691aab3365f003c349fc5a7390b4ee3b857f96131584e80eab3dce5f33fec9ab",
+    "test_user_ids": "e5662ece43cf1eaa947965d34b54902166cbcce3246b00f9e65bf226dfda05ec"
   },
   "same_inputs": {
     "events / catalog / split": true,

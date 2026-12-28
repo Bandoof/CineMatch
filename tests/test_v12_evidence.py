@@ -1,10 +1,13 @@
+import hashlib
 import json
 import shutil
 
+import pandas as pd
 import pytest
 
+from scripts.prepare_research import derive_cohorts
 from scripts.verify_v12_evidence import verify
-from src.data import ROOT
+from src.data import ROOT, cohort_digest
 from src.research_protocol import digest_json, file_digest, write_new_json
 
 
@@ -42,20 +45,79 @@ def test_committed_survivors_do_not_establish_final_metrics(evidence):
     assert all(path.read_bytes() == content for path, content in before.items())
 
 
-@pytest.mark.parametrize("corruption", ["duplicate", "overlap", "historical"])
+@pytest.mark.parametrize("corruption", ["empty", "oversized", "digest", "same", "historical"])
 def test_invalid_cohort_evidence_is_rejected(evidence, corruption):
     def corrupt(manifest):
-        if corruption == "duplicate":
-            manifest["test_user_ids"][0] = manifest["test_user_ids"][1]
-        elif corruption == "overlap":
-            manifest["test_user_ids"][0] = manifest["validation_user_ids"][0]
+        if corruption == "empty":
+            manifest["test_users"] = 0
+        elif corruption == "oversized":
+            manifest["test_users"] = 401
+        elif corruption == "digest":
+            manifest["test_user_ids_sha256"] = "not a digest"
+        elif corruption == "same":
+            manifest["test_user_ids_sha256"] = manifest["validation_user_ids_sha256"]
         else:
             old = json.loads((evidence / "reports/ml_v3.json").read_text(encoding="utf-8"))
-            manifest["test_user_ids"][0] = old["test_user_ids"][0]
+            manifest["test_user_ids_sha256"] = old["test_user_ids_sha256"]
 
     change_json(evidence, "reports/ml_v12_manifest.json", corrupt)
-    with pytest.raises(ValueError, match="Duplicate|overlap|reused"):
+    with pytest.raises(ValueError, match="Empty|Oversized|Invalid|recorded twice"):
         verify(evidence)
+
+
+def test_committed_receipt_matches_the_current_evidence():
+    receipt = json.loads((ROOT / "reports/ml_v12_integrity.json").read_text(encoding="utf-8"))
+    current = verify()
+    assert {k: v for k, v in receipt.items() if k != "dataset"} == {
+        k: v for k, v in current.items() if k != "dataset"
+    }
+
+
+def test_reports_never_contain_user_id_lists():
+    def lists(value, path="", ids=False):
+        if isinstance(value, dict):
+            for key, item in value.items():
+                yield from lists(item, f"{path}/{key}", ids or "user_id" in key)
+        elif isinstance(value, list):
+            if ids:
+                yield path
+            for item in value:
+                yield from lists(item, path, ids)
+
+    assert list(lists({"a": [{"user_ids": {"test": [1, 2]}}]})) == ["/a/user_ids/test"]
+    reports = sorted((ROOT / "reports").glob("*.json"))
+    assert reports
+    found = [p.name + x for p in reports for x in lists(json.loads(p.read_text(encoding="utf-8")))]
+    assert found == []
+
+
+def test_cohorts_are_found_again_from_events_and_checked_by_digest():
+    assert cohort_digest([3, 1, 2]) == cohort_digest([1, 2, 3]) != cohort_digest([1, 2, 4])
+    columns = ["user_id", "movie_id", "rating", "timestamp"]
+    train = pd.DataFrame(
+        [(u, m, 4, m) for u in range(1, 1300) for m in range(1, 11)], columns=columns
+    )
+    validation = pd.DataFrame([(u, 11, 5, 11) for u in range(1, 1300)], columns=columns)
+    test = pd.DataFrame([(u, 12, 5, 12) for u in range(1, 1300)], columns=columns)
+    config = {"maximum_validation_users": 5, "maximum_test_users": 7, "minimum_history": 10}
+
+    def order(uid):
+        return hashlib.sha256(f"CineMatch-v3:{uid}".encode()).hexdigest()
+
+    ranked = sorted(range(1, 1300), key=order)
+    historical = {
+        "validation_users": 300,
+        "validation_user_ids_sha256": cohort_digest(ranked[:300]),
+        "test_users": 600,
+        "test_user_ids_sha256": cohort_digest(ranked[:600]),
+    }
+    old, val_users, test_users = derive_cohorts(train, validation, test, config, historical)
+    new = {user.user_id for user in val_users}, {user.user_id for user in test_users}
+    assert [len(ids) for ids in new] == [5, 7]
+    assert not new[0] & new[1] and not (new[0] | new[1]) & set(ranked[:600])
+    historical["test_user_ids_sha256"] = cohort_digest(ranked[1:601])
+    with pytest.raises(ValueError, match="not reproduced"):
+        derive_cohorts(train, validation, test, config, historical)
 
 
 def test_changed_config_and_historical_evidence_are_rejected(evidence):
