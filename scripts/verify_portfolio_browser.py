@@ -108,8 +108,20 @@ def verify(
         def expand(page, title):
             settled(page)
             label = page.get_by_text(title, exact=True)
-            if label.locator("xpath=ancestor::details[1]").get_attribute("open") is None:
+            details = label.locator("xpath=ancestor::details[1]")
+            if details.get_attribute("open") is None:
                 label.click()
+                # The panel slides open: a click on moving content can miss its target.
+                details.evaluate(
+                    """async (panel) => {
+                        let height = -1, since = performance.now();
+                        while (performance.now() - since < 300) {
+                            const now = panel.getBoundingClientRect().height;
+                            if (now !== height) { height = now; since = performance.now(); }
+                            await new Promise(requestAnimationFrame);
+                        }
+                    }"""
+                )
 
         observe(page)
 
@@ -415,6 +427,7 @@ def verify(
         query = page.get_by_role("textbox", name="Назва, рік або частина назви", exact=True)
         query.fill("Останні з нас")
         query.press("Enter")
+        settled(page)
         page.locator(".st-key-card_search_-46562").get_by_role(
             "button", name="Детальніше", exact=True
         ).click()
