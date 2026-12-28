@@ -114,4 +114,4 @@ Paired difference vs Popularity, 95% interval:
 
 Simulated new users; entire target histories removed from background training. Last N pre-boundary ratings are seeds. Full catalog candidates exclude seeds; positives exclude all earlier history. 300 validation / max 600 test users selected by fixed ID hash. Current Wikipedia/TVmaze metadata is retrospective; not an as-of historical metadata guarantee. Series/negative-feedback/live satisfaction not measured. Mixing policy transfers to the separate expanded app; deployment quality must be checked independently.
 
-Novelty and coverage are not accuracy. An interval that includes zero means no established difference. User ID lists are not stored here (MovieLens 1M may not be redistributed without permission); their SHA-256 is compared instead.
+Novelty and coverage are not accuracy. An interval that includes zero means no established difference. Reports do not publish MovieLens user IDs (MovieLens 1M may not be redistributed without permission). They record the count and the SHA-256 of the sorted IDs; this script finds the users again in the archive and compares both.

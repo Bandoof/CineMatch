@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -16,6 +17,12 @@ GENRES = [
     "Documentary", "Drama", "Fantasy", "Film-Noir", "Horror", "Musical", "Mystery",
     "Romance", "Sci-Fi", "Thriller", "War", "Western",
 ]
+
+
+def cohort_digest(user_ids):
+    """SHA-256 of the sorted IDs. Reports identify a cohort by count and digest, never by IDs."""
+    values = sorted(int(uid) for uid in user_ids)
+    return hashlib.sha256(json.dumps(values, separators=(",", ":")).encode()).hexdigest()
 
 
 def load_movielens(directory: Path | str = ROOT / "data" / "ml-100k"):

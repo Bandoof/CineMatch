@@ -7,7 +7,7 @@ import pytest
 from app.recommender import Recommender
 from app.runtime import artifact_signature, load_runtime, valid_report
 from src.catalog import canonical_catalog, latest_ratings
-from src.data import fingerprint, load_movielens
+from src.data import cohort_digest, fingerprint, load_movielens
 from src.evaluation import bootstrap_intervals, onboarding_evaluation
 from src.i18n import EN, UK, genre_name
 from src.profiles import MAX_PROFILE_BYTES, ProfileStore, export_profile, import_profile
@@ -171,5 +171,9 @@ def test_onboarding_excludes_all_target_users(sample, monkeypatch):
     report = onboarding_evaluation(movies, past, future, .75, seed_counts=(3, 5))
     assert report["users"] > 0
     assert {count for _, count in captured} == {3, 5}
-    excluded = set(report["excluded_training_user_ids"])
+    remaining = captured[0][0]
+    excluded = set(ratings.user_id) - remaining
+    assert len(excluded) == report["users"]
+    assert report["excluded_training_user_ids_sha256"] == cohort_digest(excluded)
+    assert "excluded_training_user_ids" not in report
     assert all(not users.intersection(excluded) for users, _ in captured)

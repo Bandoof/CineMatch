@@ -3,6 +3,7 @@
 import numpy as np
 
 from app.recommender import ALGORITHMS
+from src.data import cohort_digest
 from src.hybrid import blend_scores
 from src.ranking import rank_candidates
 
@@ -197,7 +198,7 @@ def onboarding_evaluation(movies, past, heldout, alpha, seed_counts=(3, 5, 10),
             records.append({"seed_ratings": count, "algorithm": model,
                             **evaluate_cohort(engine, cohort, model)})
     return {"users": len(targets), "training_users": int(background.user_id.nunique()),
-            "excluded_training_user_ids": sorted(target_ids),
+            "excluded_training_user_ids_sha256": cohort_digest(target_ids),
             "protocol": "Matched users with >=10 past ratings. Last N ratings before the "
                         "test boundary are seeds. Entire target-user histories are removed "
                         "from model training. Full supported candidates exclude seeds only; "

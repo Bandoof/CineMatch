@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased — MovieLens user IDs removed from reports
+
+- Reports no longer contain lists of MovieLens user IDs. `ml_v3.json`, `ml_v12_manifest.json`, `metrics.json` and `expanded_metrics.json` keep the number of users and the SHA-256 of the sorted IDs; no metric changed. `ml_v12_baseline.json` records the previous file hashes. Older commits and tags still contain the lists.
+- `prepare_research`, `research_v12` and `reproduce_ml_v3` find the same users again in the MovieLens archive (eligibility rules and a fixed hash order) and stop or report a difference when the count or digest does not match.
+
 ## Unreleased — Page no longer resets during reruns
 
 - `safe_main` no longer wraps the page in `st.empty()`. Each rerun could blank the page for a moment, which closed open expanders (for example Filters & sorting after choosing a type). After an error the page reruns once and shows only the notice, as before.

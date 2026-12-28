@@ -14,7 +14,6 @@ and Adaptive whenever its policy gives LSA a weight, depend on that snapshot.
 """
 
 import argparse
-import hashlib
 import json
 import subprocess
 import sys
@@ -37,10 +36,6 @@ CONTENT_CHAIN = (
     ("download_metadata", "data/metadata/catalog.json"),
     ("download_content", "data/metadata/content.json"),
 )
-
-
-def digest(values):
-    return hashlib.sha256(json.dumps(values).encode()).hexdigest()
 
 
 def run_step(module):
@@ -220,8 +215,9 @@ def markdown(document):
         document["scope"],
         "",
         "Novelty and coverage are not accuracy. An interval that includes zero means no "
-        "established difference. User ID lists are not stored here (MovieLens 1M may not "
-        "be redistributed without permission); their SHA-256 is compared instead.",
+        "established difference. Reports do not publish MovieLens user IDs (MovieLens 1M may "
+        "not be redistributed without permission). They record the count and the SHA-256 of "
+        "the sorted IDs; this script finds the users again in the archive and compares both.",
         "",
     ]
     return "\n".join(lines)
@@ -244,7 +240,7 @@ def main():
     reproduced, test_rows = experiment()
     bootstrap = {seeds: bootstrap_all_metrics(rows) for seeds, rows in test_rows.items()}
     results, paired = compare(historical, reproduced)
-    ids = ("validation_user_ids", "test_user_ids")
+    ids = ("validation_user_ids_sha256", "test_user_ids_sha256")
     document = {
         key: value
         for key, value in reproduced.items()
@@ -262,14 +258,18 @@ def main():
             "historical": historical["metadata_sha256"],
             "reproduced": reproduced["metadata_sha256"],
         },
-        user_ids_sha256={name: digest(reproduced[name]) for name in ids},
+        user_ids_sha256={name.removesuffix("_sha256"): reproduced[name] for name in ids},
         same_inputs={
             "events / catalog / split": all(
                 historical[k] == reproduced[k] for k in ("events", "catalog", "split")
             ),
-            "validation users (IDs)": historical["validation_user_ids"]
-            == reproduced["validation_user_ids"],
-            "test users (IDs)": historical["test_user_ids"] == reproduced["test_user_ids"],
+            "validation users (IDs)": all(
+                historical[k] == reproduced[k]
+                for k in ("validation_users", "validation_user_ids_sha256")
+            ),
+            "test users (IDs)": all(
+                historical[k] == reproduced[k] for k in ("test_users", "test_user_ids_sha256")
+            ),
             "ALS parameters": historical["model"] == reproduced["model"],
         },
         selected_policy={

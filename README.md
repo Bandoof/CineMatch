@@ -19,7 +19,7 @@ reset, independent visitor sessions). The free host sleeps when idle; on 2026-11
 the first visit needed a wake-up click. Preferences are synthetic and temporary.
 Catalog sources: Wikidata (CC0) and TVmaze (CC BY-SA); TMDB is disabled because its
 API terms forbid ML/AI applications ([details](docs/catalog-providers.md)).
-Tests: 268 passed, 3 skipped (local Windows, Python 3.11, 2026-12-27).
+Tests: 273 passed, 3 skipped (local Windows, Python 3.11, 2026-12-28).
 
 [Quick start / Запуск](#quick-start--швидкий-старт) ·
 [Engineering case study / Кейс](docs/portfolio-case-study.md) ·
