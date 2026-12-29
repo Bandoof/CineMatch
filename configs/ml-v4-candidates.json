@@ -1,0 +1,37 @@
+{
+  "plan_version": 1,
+  "approved_on": "2026-12-29",
+  "status": "Fixed before the first run. Every run needs a separate permission of the owner; the final cohort stays locked.",
+  "protocol_config_sha256": "41a0ea41c905689bb4aec4da55ba6e0dcac5d99c9dba9b033d6bd9ffa500b571",
+  "budget": {
+    "maximum": 40,
+    "already_used": 19,
+    "edge_steps_at_most": 3,
+    "counting": "A configuration is an algorithm with all its hyperparameters. The same configuration on development2 and on development counts once."
+  },
+  "families": {
+    "iALS": {
+      "grid": {"factors": [32, 64], "alpha": [2, 10], "regularization": [10, 100]},
+      "beyond": {"regularization": [1, 1000], "alpha": [0.4, 50], "factors": [16, 128]}
+    },
+    "EASE": {
+      "grid": {"signal": ["rated", "liked"], "regularization": [100, 300, 1000]},
+      "beyond": {"regularization": [30, 3000]}
+    },
+    "AdaptiveCount": {
+      "grid": {"scale": ["linear", "log"], "weights": ["v3", "0.25/0.25/0.5"]},
+      "beyond": {}
+    }
+  },
+  "references": ["Collaborative", "Semantic", "Adaptive"],
+  "edge_rule": {
+    "when": "The best configuration of a family on development2 has the first or last value of a numeric axis.",
+    "step": "One value beyond that end from 'beyond'; the other hyperparameters stay as in the best configuration. One round only.",
+    "priority": ["EASE", "iALS"],
+    "about": "EASE has one numeric axis and goes first. iALS takes the remaining places in the order of its 'beyond' axes. AdaptiveCount has no numeric axis."
+  },
+  "selection": "Highest mean NDCG@10 on development2 over 3, 5 and 10 seeds among the candidates and 'references'. An exact tie goes to fewer fitted parameters, then to the earlier name.",
+  "before_the_final_run": "The final run is prepared only if the point estimates of the chosen model on development2 are above BOTH references of success_criterion for BOTH NDCG@10 and Recall@10. Otherwise the final cohort is not run and the negative result is published.",
+  "failed_configuration": "An error, a non-finite score, or two identical fits that differ. It is reported and its budget is spent.",
+  "interrupted_run": "If the process is interrupted (memory, power) before the metrics of a configuration are written, a restart does not count. If they are written, the configuration counts. The runner writes the metrics of all configurations at once, in the --rows file at the end of the run."
+}

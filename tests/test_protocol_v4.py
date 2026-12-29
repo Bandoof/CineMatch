@@ -183,6 +183,9 @@ V4_FILES = (
     "reports/ml_v4_dev.json",
     "reports/ml_v4_dev.md",
     "docs/ml-v4-protocol.md",
+    "configs/ml-v4-candidates.json",
+    "docs/ml-v4-candidates.md",
+    "reports/ml_v4_dev_24h.json",
 )
 
 
