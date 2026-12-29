@@ -200,6 +200,62 @@ isolation was verified with two independent browser contexts on the public demo;
 this is not a host security certification. Attribution
 was reviewed; complete third-party legal compliance is not claimed.
 
+## Engineering principles / Принципи розробки
+
+- **Honest evaluation.** Key ML claims (Adaptive and Collaborative against Popularity
+  on MovieLens 1M, NDCG@10) come from a reproducible run with paired bootstrap
+  confidence intervals. After 3 ratings the NDCG@10 advantage of Adaptive over
+  Popularity is small and depends on the content snapshot; for Recall@10 no advantage
+  is established. The v1.2 result that could not be verified is labelled as
+  unverified, and negative findings are documented (for example, collaborative
+  filtering alone shows no established improvement over a popularity baseline for
+  simulated new users).
+- **Reproducibility.** The main experiment runs from one command and compares against
+  recorded results; ALS hyperparameters live in one config file. Wikipedia text is
+  rebuilt from live pages, so text-based results can differ slightly.
+- **Licence and data hygiene.** Third-party API terms and dataset licences were
+  checked; the TMDB integration was removed, no MovieLens data files are committed,
+  and MovieLens user ID lists in the current reports were replaced by counts and hashes.
+- **Security and dependencies.** Python 3.11+, pinned direct dependencies (certifi has
+  only a minimum version), pip-audit and CodeQL in CI; the one unfixed vulnerability
+  that pip-audit reports is covered by a temporary exception documented in the
+  [CI workflow](.github/workflows/ci.yml).
+- **Quality gates.** Changes are made through branches and pull requests with CI checks:
+  tests on Linux and Windows, linting, type checks for selected modules, and browser
+  tests with automated accessibility checks when the app changes.
+- **Privacy.** The public demo does not save visitor profiles: preferences stay in
+  temporary session memory and are reset on page refresh.
+- **AI assistance.** Built with the help of an AI coding assistant (Claude Code); goals,
+  decisions and release choices are mine.
+
+Українською:
+
+- **Чесна оцінка.** Ключові ML-твердження (Adaptive і Collaborative проти Popularity на
+  MovieLens 1M, NDCG@10) підтверджені відтворюваним запуском із парними
+  бутстреп-інтервалами довіри. Після 3 оцінок перевага Adaptive над Popularity за
+  NDCG@10 мала й залежить від знімка вмісту; за Recall@10 перевагу не встановлено.
+  Результат v1.2, який не вдалося перевірити, позначено як непідтверджений, негативні
+  висновки задокументовано (наприклад, сама колаборативна фільтрація не має доведеної
+  переваги над популярністю для змодельованих нових користувачів).
+- **Відтворюваність.** Головний експеримент запускається однією командою і порівнюється
+  із записаними результатами; гіперпараметри ALS зібрано в одному конфігу. Тексти
+  Вікіпедії завантажуються наново, тому результати, що від них залежать, можуть трохи
+  відрізнятися.
+- **Ліцензії та дані.** Перевірено умови API і ліцензії датасетів; інтеграцію з TMDB
+  прибрано, файли даних MovieLens у git не зберігаються, списки ID користувачів
+  MovieLens у поточних звітах замінено на кількість і хеші.
+- **Безпека й залежності.** Python 3.11+, закріплені прямі залежності (для certifi
+  задано лише мінімальну версію), pip-audit і CodeQL у CI; для єдиної невиправленої
+  вразливості, яку показує pip-audit, діє тимчасовий виняток, описаний у
+  [конфігурації CI](.github/workflows/ci.yml).
+- **Контроль якості.** Зміни проходять через гілки й pull request із перевірками CI:
+  тести на Linux і Windows, лінтер, перевірка типів для окремих модулів, а при змінах
+  застосунку — браузерні тести з автоматичною перевіркою доступності.
+- **Приватність.** Публічне демо не зберігає профілі відвідувачів: уподобання живуть у
+  тимчасовій пам'яті сесії та скидаються після оновлення сторінки.
+- **ШІ-помічник.** Створено за допомогою ШІ-помічника для програмування (Claude Code);
+  цілі, рішення й вибір, що публікувати, мої.
+
 ## Roadmap and contribution / Розвиток і внесок
 
 PR [#20](https://github.com/Bandoof/CineMatch/pull/20) →
@@ -220,8 +276,7 @@ Ukrainian coverage, calibrated explanations and measured hosted resource limits.
 Keep the project local-first; no commercial multiuser rewrite is planned.
 
 Questions, bug reports and contributions: [GitHub issues](https://github.com/Bandoof/CineMatch/issues)
-and reviewed PRs. v1.4 was prepared with AI-assisted engineering; owner review
-and understanding are required before claims of personal authorship.
+and reviewed PRs.
 
 [Українська локальна інструкція](Почати.md) ·
 [Historical/classic guide](docs/classic-guide.md) ·
