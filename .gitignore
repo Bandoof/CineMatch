@@ -13,3 +13,4 @@ models/*.json
 htmlcov/
 coverage.xml
 .mypy_cache/
+*.pkl

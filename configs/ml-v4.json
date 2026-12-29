@@ -1,0 +1,175 @@
+{
+  "protocol_version": 4,
+  "frozen_on": "2026-12-29",
+  "status": "Development only. The final cohort is locked until the owner approves this criterion.",
+  "dataset": "MovieLens 1M",
+  "input_sha256": {
+    "ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+  },
+  "content_snapshot": {
+    "sha256": "0ae0695c9f821881cc4cf89add036fe1dd2862d0800a3130040dc5155a4cd38e",
+    "bytes": 16251399,
+    "built": "2026-12-29",
+    "storage": "Local file of the owner. Texts are not committed; another file is refused."
+  },
+  "event_order": {
+    "rule": "Per user: timestamp ascending, then SHA-256 of '<salt>:<user_id>:<movie_id>' ascending.",
+    "tie_break": "sha256",
+    "salt": "CineMatch-v4-order",
+    "why": "MovieLens timestamps tie often. File order is undocumented and movie_id order favours older titles; a hash favours neither.",
+    "sensitivity_checks": ["movie_id", "file"]
+  },
+  "profile": {
+    "history_ratings": 10,
+    "seed_counts": [3, 5, 10],
+    "seed_rule": "tail",
+    "about": "The first 10 ordered ratings form the known history. Seeds are its LAST 3, 5 or 10 ratings (tail, as in v3). Everything after the 10th rating is the future, so the labels are identical for 3, 5 and 10 seeds."
+  },
+  "eligibility": {
+    "minimum_ratings": 20,
+    "minimum_future_positives": 1,
+    "positive_rating": 4
+  },
+  "candidates": "Full canonical catalogue minus the seeds; unsupported films included; no sampled negatives. Score ties: ascending movie_id.",
+  "cohorts": {
+    "development": {
+      "users": 1198,
+      "user_ids_sha256": "1f52354dbf06b8b561f50d14c225a906b5ea5abc11317e3e42a9102397cee265",
+      "source": "Every v3 and v1.2 validation/test target user. Already consumed, so any number of looks is allowed.",
+      "folds": 4
+    },
+    "final": {
+      "users": 2400,
+      "user_ids_sha256": "6eed1a5cb364afbceda5cc4d9b49c41f75f4df1e48c7cc631c1e6826160b0fa4",
+      "source": "Eligible users never used as targets, ordered by SHA-256 of '<salt>:<user_id>'; the first 2400.",
+      "salt": "CineMatch-v4-final",
+      "folds": 4,
+      "locked": true,
+      "rule": "One run, after the owner's approval. Before that no model scores these users and their histories are removed from every background."
+    },
+    "fold_salt": "CineMatch-v4-fold"
+  },
+  "metrics": {
+    "primary": ["ndcg@10", "recall@10"],
+    "secondary": ["precision@10", "novelty_bits", "diversity"],
+    "without_interval": ["coverage"]
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261229,
+    "unit": "user",
+    "method": "paired percentile"
+  },
+  "simple_baselines": {
+    "pool": ["Popularity", "MostPopular", "GenrePopularFilter", "GenrePopularWeighted", "Genres", "Item-KNN", "Random"],
+    "strongest_rule": "Highest mean NDCG@10 on the development cohort, averaged over 3, 5 and 10 seeds. An exact tie goes to the earlier name in the pool. Frozen before the final run.",
+    "definitions": {
+      "Popularity": "Bayesian weighted mean rating (prior of 20 ratings). NOT a number of views or ratings.",
+      "MostPopular": "Number of background ratings of the film.",
+      "GenrePopularFilter": "MostPopular among films sharing a genre with a liked seed (rating >= 4; every seed if none is liked); other films follow.",
+      "GenrePopularWeighted": "MostPopular multiplied by the cosine between the film's genres and the liked seeds' genres.",
+      "Genres": "Existing genre-cosine model; Popularity when the preference vector cancels out.",
+      "Item-KNN": "Existing src/item_knn.py, 40 neighbours, shrinkage 10.",
+      "Random": "Seeded random order; a sanity check of the protocol."
+    }
+  },
+  "success_criterion": {
+    "hypothesis": "One final model, chosen on the development cohort, ranks better than the references for simulated new users.",
+    "metrics": ["ndcg@10", "recall@10"],
+    "value": "Per-user mean over 3, 5 and 10 seeds, then the mean over users.",
+    "references": ["Popularity", "strongest simple baseline"],
+    "success": "The lower bound of the 95% paired bootstrap interval is above 0 for BOTH metrics against BOTH references.",
+    "partial": "Some but not all of these bounds are above 0. Reported as partial, never as success.",
+    "correction": "None for the primary test: every condition must hold (intersection-union test). Results per seed count are secondary and use 98.33% intervals (Bonferroni, 3 comparisons).",
+    "evaluated_on": "final cohort, once"
+  },
+  "development_budget": {
+    "maximum_configurations": 40,
+    "rule": "Every tried configuration is reported, including failed ones. Development intervals are descriptive, not confirmatory."
+  },
+  "reference_models": {
+    "Collaborative": "configs/ml.json benchmark_1m",
+    "Semantic": "TF-IDF + LSA 64 on the frozen content snapshot",
+    "Adaptive": "Fixed selected_policy of reports/ml_v3.json; not tuned again. Some development users chose these weights in v3."
+  },
+  "v3_facts": {
+    "seeds": "v3 also used the LAST ratings before the boundary (history.tail), not a user's first ratings.",
+    "validation_test_user_overlap": 199,
+    "comparison": "v4 numbers must not be compared with v3 numbers: other users, no global time boundary, a 10-rating history, a longer future and another background."
+  },
+  "amendments": [
+    {
+      "date": "2026-12-29",
+      "status": "Draft until the owner approves the criterion. The final cohort stays locked.",
+      "amends_sha256": "943d81edbda338f6e0b680ad495ad14e95f768ead6b1be3846b36e3679dc8233",
+      "unchanged": "Every line above this block: the success criterion, the metrics, the pool and the rule of the strongest simple baseline, both existing cohorts.",
+      "known_when_written": "Development results, including the 24-hour analysis on that cohort, and the activity of the final cohort (median 77 ratings, development 235). No model had scored development2 or the final cohort.",
+      "changes": [
+        {
+          "id": "a",
+          "name": "development2",
+          "what": "A second development cohort, drawn like the final one.",
+          "users": 800,
+          "user_ids_sha256": "40e77e01d78a452dcfbd238ddea413d70d2fd1327287bf91f811f31ff770b60a",
+          "source": "Same pool, eligibility rules, salt and hash order as the final cohort: the next 800 users after its 2400.",
+          "salt": "CineMatch-v4-final",
+          "folds": 4,
+          "fold_salt": "CineMatch-v4-fold",
+          "disjoint_from": ["development", "final"],
+          "background": "As in development: the scored fold and every locked final user are removed.",
+          "limits": "The strongest simple baseline is still chosen on the development cohort only. The recorded development run had these users in its training data, never as targets."
+        },
+        {
+          "id": "b",
+          "name": "future_after_24_hours",
+          "what": "A secondary analysis, declared before any run on development2 or the final cohort. It never changes the verdict of success_criterion or the choice of the strongest simple baseline.",
+          "boundary_seconds": 86400,
+          "future": "Only ratings with a timestamp at least 86400 seconds after the user's 10th ordered rating. Positives are those of 4 or more. Seeds do not change.",
+          "users": "Users with at least one such positive. Their number is reported.",
+          "variants": {
+            "same_candidates": "Candidates of protocol 4: the catalogue minus the seeds.",
+            "rated_before_hidden": "Every film the user rated before the boundary is also hidden, for all models."
+          },
+          "report": "Both variants, whatever the result: NDCG@10 and Recall@10, per-user mean over 3, 5 and 10 seeds, 95% paired bootstrap intervals against the references of success_criterion. Descriptive, without a correction.",
+          "cohorts": ["development2", "final"]
+        },
+        {
+          "id": "c",
+          "name": "final_background",
+          "what": "Training data of the four final folds: as in development, every rating of the scored fold is removed.",
+          "stays": "The other three final folds, development, development2 and all other users.",
+          "before_the_final_run": "Unchanged: every final user is removed from every background."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "status": "Draft until the owner approves the criterion. The final cohort stays locked.",
+      "amends_sha256": "55e8711eedd2320c2000b34dbc87a7a4d91ca208e2b8e7c163568eda6a71d43e",
+      "unchanged": "No line above is edited. The metrics, references and bounds of success_criterion, the baseline pool, the cohorts and changes a, b and c stay in force, except for the lines named in 'replaces'.",
+      "replaces": [
+        "simple_baselines.strongest_rule: 'on the development cohort' now reads 'on development2'.",
+        "success_criterion.hypothesis: 'chosen on the development cohort' now reads 'chosen on development2'.",
+        "Change a, limits: 'The strongest simple baseline is still chosen on the development cohort only' no longer applies."
+      ],
+      "known_when_written": "Development results, the activity of the three cohorts and the counters in 'limits'. No model had scored development2 or the final cohort.",
+      "changes": [
+        {
+          "id": "d",
+          "name": "selection_on_development2",
+          "why": "Median ratings per user: development2 75, final 77, development 235.",
+          "final_model": "Highest mean NDCG@10 on development2, averaged over 3, 5 and 10 seeds. An exact tie goes to the simpler model: the one with fewer fitted parameters.",
+          "strongest_simple_baseline": "The same rule on development2, within the pool of simple_baselines. An exact tie still goes to the earlier name in the pool. Frozen before the final run.",
+          "second_simple_baseline": "Of MostPopular and GenrePopularFilter, the one that is not the strongest is reported too (both, if neither is). It does not change the verdict.",
+          "development_role": "A check only. If the same rule picks another model or baseline on the development cohort, the report marks the disagreement. It excludes nothing.",
+          "limits": [
+            "For 1939 of the 2400 final users every future positive falls less than 24 hours after the 10th rating.",
+            "The final result therefore concerns the same session, not long-term taste.",
+            "The 24-hour analysis covers only 461 final and 131 development2 users and is descriptive."
+          ]
+        }
+      ]
+    }
+  ]
+}
