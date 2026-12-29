@@ -1,0 +1,263 @@
+{
+  "manifest_version": 1,
+  "title": "Protocol 4: manifest of the one final run",
+  "written_on": "2026-12-29",
+  "status": "Not approved. The approval is a separate committed file, docs/ml-v4-final-approval.json, that names the SHA-256 of this one. No model has scored the final cohort.",
+  "1_protocol": {
+    "criterion": "Success: the lower bound of the 95% paired bootstrap interval is above 0 for NDCG@10 AND Recall@10 against BOTH references. Value: per-user mean over 3, 5 and 10 seeds, then the mean over users. Some bounds above 0: partial, never success. None: not established.",
+    "approved": "docs/ml-v4-approval.md, 2026-12-29",
+    "files_sha256": {
+      "configs/ml-v4.json": "41a0ea41c905689bb4aec4da55ba6e0dcac5d99c9dba9b033d6bd9ffa500b571",
+      "configs/ml-v4-candidates.json": "47dece5e33b6c927ae91b7ef9b11012e40c1033fb84c2cde2d04d6ec35ced4d4",
+      "configs/ml.json": "4207dfdaec4e5891743f45179d15fa5d82a976eabfcdb9bcf0b910ed096e34bc",
+      "configs/ml-v12-2026-10-09.json": "30b56d5b5dcd934ec731b5d720f0e3aac220702ee64075aeaa6fa8cfb0bb130e",
+      "reports/ml_v3.json": "5e98f293365066e070f3256b1a92815e2505dc14f00a87f7ab60c10ec79671ea"
+    }
+  },
+  "2_code": {
+    "command": "OPENBLAS_NUM_THREADS=1 python -m scripts.final_v4 --manifest-sha256 <SHA-256 of this file> --data-dir <ml-1m> --output <folder outside the repository>",
+    "repository": "No uncommitted changes. The commit is written into the result; the files below fix the code.",
+    "files_sha256": {
+      "app/__init__.py": "33babcfcb833f012d4c8eec6a277a3e1dda23b8ab29ef4f1c159ca99915d85d1",
+      "app/recommender.py": "ecb90b8cb93a9caa3b59aefce3993bbf56558efc25ca7be09fcecf6ae0437a05",
+      "scripts/__init__.py": "d6606ec87dba000e3d093019e44278bfa830527fcb845d020b80a9de0a4bd845",
+      "scripts/benchmark_v3.py": "3d03f8e9fddda630783218d512ede2a5fbf1e634f60723f369c38f8ab075192c",
+      "scripts/benchmark_v4.py": "9610b56248e8ee204b7628a193e6b76919cd844d04a920584606258d5a5b639e",
+      "scripts/candidates_v4.py": "892a2d3e7677e913a348e4ddbc47687355a208f70bcbccb8053653c6fb2caeca",
+      "scripts/download_benchmark.py": "d6f26acd2ed7b11af28fbdb797c03e6d283b3b69f1e991be918b3fb1b548eec6",
+      "scripts/final_v4.py": "ff397dff751e587eed8a22e4eaf6c5f2371a52a299dca59246fbf028c31890a3",
+      "scripts/prepare_research.py": "7f82b74cb2e0517cdc2e0d4c522a81b87590b57bb98a908bfe0731a659f397e7",
+      "scripts/report_v4.py": "9ffd764f0c4dfd81f553bf22893cb0ec99b513e572555e6508423f3afc09befa",
+      "src/__init__.py": "a5063ccb727d2dc3758237ef902217c95c64c9f21c2a48b2328eb8a40ef99385",
+      "src/candidates_v4.py": "0d89c35ad9fff6a5ce9eec2781d5c964779c6b6ac019cf05ad68772131b8ab9c",
+      "src/catalog.py": "1dfeb4474988fac7596e67ac26ea3d2d6b3e79efbf36326545c00254830ec26b",
+      "src/collaborative.py": "2c169f740ed95e1a9f20c84d0c4efe0aea4fa510666f9e57527c94cec97d10de",
+      "src/content_based.py": "04e7311d163c3edfc1a088b93eb85d6c16833d5954b61e76265bed475c03e364",
+      "src/data.py": "872725481ab8da2be725d41a26d449c8235873425a63caeaecafef498be5cf25",
+      "src/evaluation.py": "929c50e4927bb1338bae62c4e2fd48e292e3b799728a125272209e498b8fea97",
+      "src/explanations.py": "4bd4d72091097445904448443c4f51014e9ccb16873e4b9c1865a7899855b76b",
+      "src/hybrid.py": "2a82b59b9432e8efd2e3f5397ec0a7dbeeca1c2a38456d137e9363571b89265f",
+      "src/i18n.py": "f5111aea82b71e5ade926ae140fcec371d187afb90afb8e1fddb6e67a74e3679",
+      "src/item_knn.py": "ebbc4f3a4f78e77b41876f0c374964a5f0f8244bc38e68beb8313b2b324435fc",
+      "src/metadata.py": "3eacd4cb50a8ee31eaec09327f74af06e3af01c060bf4554c15bdc4074ff1164",
+      "src/ml_config.py": "b67ba2c102db89dbf8865477ba502f6c0a3a4f0a4008496b072a4e7487bc2df5",
+      "src/movies.py": "5fe2270880516a67664151f0d715ee5a0c215745a385dfab43989621d6c6a5e6",
+      "src/popularity.py": "e822bb8a5cbe794734c5b66432dfa2b43307a108cadbeacac931e367280585ad",
+      "src/protocol_v4.py": "3c8472f575c9f0749c6ef7be852a4946c2d1c30290d6b5ef06e8992167763296",
+      "src/ranking.py": "a6099ee0a57fc0d7777b86ffefb94dd6092f7702d1ece0f5aa225ec6b2572366",
+      "src/research_models.py": "8b0b2ff1a220151f97332e9faa39674977b4aa00b137ab272942d1f1fa75e8ef",
+      "src/research_protocol.py": "a2aa1a32262f73f90269aca0afe1cae21de54bf452dd473baa8e96a7b800b35a",
+      "src/search.py": "2c63a725da6354efc310576973ce5775a681d34a79245bec11d7d633ac0a366a",
+      "src/semantic.py": "8d6d4fd594cda209b2b5fee7756206091c13c619b0c0abd859302868fe2e98fc"
+    }
+  },
+  "3_data": {
+    "dataset": "MovieLens 1M",
+    "files_sha256": {
+      "ratings.dat": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+      "movies.dat": "0140fc2356357c1a851d0f52e893a1e4d3696df632c4141cea8d5bc3d621f0b9"
+    },
+    "catalogue_films": 3883,
+    "event_order": "Per user: time, then SHA-256 of '<salt>:<user_id>:<movie_id>'.",
+    "event_order_salt": "CineMatch-v4-order",
+    "content_json_sha256": "0ae0695c9f821881cc4cf89add036fe1dd2862d0800a3130040dc5155a4cd38e",
+    "content_json_use": "NOT read by the final run: no compared model uses texts. It is needed only to repeat the development runs."
+  },
+  "4_cohorts": {
+    "final": {
+      "users": 2400,
+      "user_ids_sha256": "6eed1a5cb364afbceda5cc4d9b49c41f75f4df1e48c7cc631c1e6826160b0fa4"
+    },
+    "development2": {
+      "users": 800,
+      "user_ids_sha256": "40e77e01d78a452dcfbd238ddea413d70d2fd1327287bf91f811f31ff770b60a"
+    },
+    "development": {
+      "users": 1198,
+      "user_ids_sha256": "1f52354dbf06b8b561f50d14c225a906b5ea5abc11317e3e42a9102397cee265"
+    },
+    "disjoint": true,
+    "final_folds": 4,
+    "fold_salt": "CineMatch-v4-fold",
+    "final_users_with_positives_after_24_hours": 461,
+    "ids": "Only counts and SHA-256 digests are published."
+  },
+  "5_final_model": {
+    "name": "iALS 32, alpha 0.4, reg 100",
+    "algorithm": "Implicit ALS (Hu, Koren, Volinsky 2008), src/candidates_v4.py",
+    "hyperparameters": {
+      "factors": 32,
+      "alpha": 0.4,
+      "regularization": 100,
+      "epochs": 15,
+      "random_state": 42
+    },
+    "fitted_parameters": 124256,
+    "signal": "Target 1 for every rated film, whatever the rating, and 0 for every other film.",
+    "confidence": "1 + 0.4 * rating for a rated film (1.4 to 3.0), 1 for an unrated film.",
+    "training": "Film vectors start from numpy default_rng(42).normal(0, 0.1); 15 epochs of exact solutions, users first, then films; the L2 penalty 100 is equal for users and films; no biases.",
+    "profile": "The first 10 ordered ratings of a user are the history. Seeds are its LAST 3, 5 or 10 ratings.",
+    "fold_in": "Film vectors Y stay fixed. One ridge regression per profile over the whole catalogue: x = (Y'CY + 100*I)^-1 Y'Cp, scores Yx, with the same confidence. Repeated for 3, 5 and 10 seeds; no setting depends on their number.",
+    "blending_weights": "None: a single model.",
+    "candidates": "The whole catalogue minus the seeds. Equal scores: ascending movie_id."
+  },
+  "6_why_this_model": {
+    "rule": "Highest mean NDCG@10 on development2 over 3, 5 and 10 seeds. The stop rule was passed.",
+    "configurations": "40 of 40 used: 19 earlier, 18 planned, 3 beyond the grid edges; none failed.",
+    "development2_point_estimates": {
+      "iALS 32, alpha 0.4, reg 100": {
+        "ndcg": 0.3195,
+        "recall": 0.0716
+      },
+      "GenrePopularWeighted": {
+        "ndcg": 0.292,
+        "recall": 0.0599
+      },
+      "Popularity": {
+        "ndcg": 0.1787,
+        "recall": 0.0286
+      }
+    },
+    "run": {
+      "commit": "41cff0b04f9ee48393950a3ecf4c034f72f4a774",
+      "started": "2026-12-29T22:31:20+02:00",
+      "finished": "2026-12-29T22:48:25+02:00",
+      "rows_sha256": "c16b0ef08a3e57435a4cb94722c460cd4e5ec3b543f0267619fef6095f604ec8"
+    },
+    "files_sha256": {
+      "reports/ml_v4_dev.json": "4f6399ba578303dad85999a5c088c4eb68f5c1ce9a217a961d89de896059aaf1",
+      "reports/ml_v4_candidates.json": "f50258bf3db7c0a7f6e0fedb1815a3c0d36e2ed511143500d843a03e900a5963",
+      "reports/ml_v4_candidates.md": "93fba8b07fbf7d1f253757284ea302618296656768748f6b7166a4d654b3f081",
+      "reports/ml_v4_selection.json": "19f176444ef56863709fbadcef4d39f8c28f158b0857cb8a05424b29ef238b91"
+    },
+    "known_weaknesses": [
+      "The first development cohort alone would pick AdaptiveCount log, 0.25/0.25/0.5 and GenrePopularFilter.",
+      "alpha 0.4 is the lowest value that was tried; lower ones were not, and the budget is spent.",
+      "On the 131 development2 users with a future after 24 hours the advantage over GenrePopularWeighted is not established, and MostPopular and GenrePopularFilter have a higher NDCG@10."
+    ]
+  },
+  "7_comparison": {
+    "references": [
+      "Popularity",
+      "GenrePopularWeighted"
+    ],
+    "reported_only": [
+      "MostPopular",
+      "GenrePopularFilter"
+    ],
+    "definitions": {
+      "Popularity": "Bayesian weighted mean rating (prior of 20 ratings). NOT a number of views or ratings.",
+      "GenrePopularWeighted": "MostPopular multiplied by the cosine between the film's genres and the liked seeds' genres.",
+      "MostPopular": "Number of background ratings of the film.",
+      "GenrePopularFilter": "MostPopular among films sharing a genre with a liked seed (rating >= 4; every seed if none is liked); other films follow."
+    },
+    "about": "The references decide the verdict. 'reported_only' holds the second simple baseline of change d; both are listed because neither is the strongest. They never change the verdict."
+  },
+  "8_training": {
+    "rule": "Change c: each of the four parts trains on all ratings except every rating of its own 600 scored users. The other three final parts, development, development2 and all remaining users stay.",
+    "digest": "SHA-256 of (user_id, movie_id, rating, timestamp) as little-endian int64, sorted by user and film.",
+    "folds": [
+      {
+        "fold": 0,
+        "users": 600,
+        "user_ids_sha256": "102560fdf3cf24723cb5c5414b50a483e1029816d059b7979ea34b538021cb21",
+        "training_users": 5440,
+        "training_ratings": 923430,
+        "training_sha256": "4668c06e650abca3f73f5f03811426452a36f81eb29a399dab0572fef91e434d"
+      },
+      {
+        "fold": 1,
+        "users": 600,
+        "user_ids_sha256": "5e23d5ad6ed9ab90951db21105881116b2c9447a96df96524ec9cc7081762dc7",
+        "training_users": 5440,
+        "training_ratings": 925380,
+        "training_sha256": "d3381ad9e76811a7e5eb01e077346a2bdd46c455b9f6141d98419b9d1b8f60f8"
+      },
+      {
+        "fold": 2,
+        "users": 600,
+        "user_ids_sha256": "0065c9041b0d6c985a79f9a7b651f9a8bf21119a31d0e00220f69941b1b21bc3",
+        "training_users": 5440,
+        "training_ratings": 916641,
+        "training_sha256": "f8cd672e8356c4799871008ed87fd142e24b4ade16d740c5ebfe7c4294f438ff"
+      },
+      {
+        "fold": 3,
+        "users": 600,
+        "user_ids_sha256": "6e03dfa055caa966f2526a47b116ade7307fe89d09b6264ed78b083989d11340",
+        "training_users": 5440,
+        "training_ratings": 921940,
+        "training_sha256": "4315a4eac4ffe8900bdeba51c6dde0c2dd76c9e62b4da542a7bcf032071eee08"
+      }
+    ]
+  },
+  "9_artifacts": {
+    "models": "Four matrices of film vectors, one per part, saved as model-fold-N.npy in the output folder. Their SHA-256 are written into the result; they do not exist before the run.",
+    "local_only": "The matrices, the per-user rows and MovieLens files stay local and never enter git.",
+    "repeat_check": "Every part is fitted twice before scoring; different matrices stop the run."
+  },
+  "10_environment": {
+    "python": "3.11.9",
+    "system": "Windows",
+    "machine": "AMD64",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.5.2",
+    "OPENBLAS_NUM_THREADS": "1",
+    "about": "These values are compared exactly before the run. Measured machine: Windows 11, AMD Ryzen 5 5500H; OpenBLAS 0.3.23.dev from the numpy wheel."
+  },
+  "11_statistics": {
+    "primary_metrics": [
+      "ndcg@10",
+      "recall@10"
+    ],
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 20261229,
+      "unit": "user",
+      "method": "paired percentile"
+    },
+    "primary_level": 0.95,
+    "correction": "None for the primary test: all four bounds must hold.",
+    "secondary_metrics": "Secondary metrics: Precision@10, novelty, diversity and catalogue coverage. Only their means are reported, without intervals, and they never change the verdict.",
+    "secondary_metrics_in_the_config": "configs/ml-v4.json lists the first three as 'secondary' and only coverage as 'without_interval'. It promises no intervals for the three. It is not edited, because its SHA-256 is approved.",
+    "secondary_comparisons": [
+      "Each seed count against both references: 98.33% intervals.",
+      "MostPopular and GenrePopularFilter: 95% intervals, reported only.",
+      "The future after 24 hours, both declared variants: 95% intervals, descriptive."
+    ]
+  },
+  "12_run_rules": {
+    "approval": {
+      "file": "docs/ml-v4-final-approval.json",
+      "fields": {
+        "manifest_sha256": "<SHA-256 of this file>",
+        "approved_by": "repository owner",
+        "approved_on": "<YYYY-MM-DD>",
+        "decision": "run the final cohort once"
+      },
+      "written_by": "The Claude Code session writes the file on the written command of the owner. The file is not a signature.",
+      "evidence": "The commit of this file in the repository, in a separate small pull request before the run, and the merge of that pull request by the owner.",
+      "checked_by_the_script": "Before it reads any rating: the file is committed in HEAD; exactly the four fields; the SHA-256 of this manifest; an ISO date not before 'written_on' and not after today.",
+      "not_checked_by_the_script": "Who wrote, committed or merged the file, and whether HEAD is on the main branch."
+    },
+    "one_run": "Every start is written to a local ledger (data/ml-v4-final-attempts.jsonl). After the metrics are written, or once reports/ml_v4_final.json exists, the script refuses to run again.",
+    "technical_failure": "If the process is interrupted (memory, power, error) before the rows file is written, it may be started again without any change; the number of starts is published. After the rows file is written nothing is scored again; only the report may be rebuilt from it.",
+    "change": "Any change of the code, settings or data changes this manifest and needs a new approval.",
+    "publication": "reports/ml_v4_final.json and .md are published in the repository. This does not depend on the verdict: a negative result is published too, with the text below for that verdict. The report names the date of the approval, the SHA-256 of the approval file, the commit of the run and the number of starts.",
+    "after_the_run": "With a separate permission of the owner the session makes a commit and a pull request, no merge, with reports/ml_v4_final.json and .md.",
+    "wording": {
+      "success": "All four lower 95% bounds are above zero. On 2400 users who had never been scored, the chosen model ranked their later liked films better than Popularity and GenrePopularWeighted did. This is an offline result for simulated new users, mostly within one session.",
+      "partial": "Only some of the four lower 95% bounds are above zero. By the approved criterion this is a partial result and not a success. The table shows which comparisons hold.",
+      "not_established": "None of the four lower 95% bounds is above zero. An advantage of the chosen model over the references is not established."
+    },
+    "limits": [
+      "For 1939 of the 2400 users every future positive falls less than 24 hours after the 10th rating, so the result mostly concerns the same session, not long-term taste.",
+      "Other users' ratings may be later than a profile: there is no global time boundary.",
+      "Offline ranking on MovieLens 1M is not user satisfaction.",
+      "The numbers cannot be compared with protocol 3."
+    ],
+    "afterwards": "The final cohort is then consumed: no tuning on it. The application and the public demo keep their models whatever the verdict; a change there is a separate decision of the owner."
+  }
+}
