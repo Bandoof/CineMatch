@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased — MovieLens user IDs removed from reports
+
+- Reports no longer contain lists of MovieLens user IDs. `ml_v3.json`, `ml_v12_manifest.json`, `metrics.json` and `expanded_metrics.json` keep the number of users and the SHA-256 of the sorted IDs; no metric changed. `ml_v12_baseline.json` records the previous file hashes. Older commits and tags still contain the lists.
+- `prepare_research`, `research_v12` and `reproduce_ml_v3` find the same users again in the MovieLens archive (eligibility rules and a fixed hash order) and stop or report a difference when the count or digest does not match.
+
+## Unreleased — Page no longer resets during reruns
+
+- `safe_main` no longer wraps the page in `st.empty()`. Each rerun could blank the page for a moment, which closed open expanders (for example Filters & sorting after choosing a type). After an error the page reruns once and shows only the notice, as before.
+- Browser QA waits for the real Streamlit script state instead of the status widget, which appears only 500 ms into a rerun.
+
+## Unreleased — Stage 2: reproducible ML foundation
+
+- `python -m scripts.reproduce_ml_v3` reruns the MovieLens 1M experiment in one command into `reports/ml_v3_repro.{json,md}`; the recorded `reports/ml_v3.*` stay unchanged. Popularity, Collaborative and Genres match exactly; Semantic and Adaptive after 3 ratings depend on the rebuilt Wikipedia snapshot (Adaptive − Popularity NDCG@10 [+0.0019, +0.0140], recorded [+0.0031, +0.0144]).
+- `configs/ml.json` is the single source of ALS hyperparameters (`benchmark_1m`: 32 factors, reg 10; `demo_pack`: 24 factors, reg 5). The demo pack builds byte-identical to the previous code.
+- Reports add bootstrap intervals for Recall@10, novelty and diversity, with paired differences; catalog coverage stays a point estimate (a union over users has no valid user-bootstrap interval). Metric tests use small hand-computed examples.
+- Browser CI restores the pinned MovieLens latest-small archive from the Actions cache and downloads it only on a cache miss (TD-14). The workflow also runs on pushes to `main` and on manual dispatch, so the cache saved there is shared by all pull requests.
+
+## Unreleased — Stage 1: TMDB disabled, README facts
+
+- Disable TMDB everywhere (requests, token, image host, parser, feeds, attribution logo): its API terms, read on 2026-11-14, forbid use in ML/AI applications. Sources are Wikidata (CC0) and TVmaze (CC BY-SA).
+- Old local TMDB records are skipped with a short notice; an autosaved profile is copied once to `*.pre-tmdb-removal.json` before it is rewritten. The cache is never deleted automatically; see docs/catalog-providers.md for manual removal.
+- README states the current status and the measured MovieLens 1M (v3) results; the unverified historical claim moves out of the summary.
+
 ## Unreleased — Python 3.11+ and Pillow security update
 
 - Require Python 3.11 or 3.12; Python 3.10 is no longer supported (Streamlit 1.66 and Pillow 13 dropped it).

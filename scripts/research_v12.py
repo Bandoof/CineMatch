@@ -20,6 +20,7 @@ import pandas as pd
 
 from app.recommender import Recommender
 from scripts.download_benchmark import load
+from scripts.prepare_research import derive_cohorts, require_cohort
 from src.catalog import canonical_catalog
 from src.collaborative import BiasedMF
 from src.content_based import ContentBased
@@ -36,8 +37,6 @@ from src.research_protocol import (
     paired_summary,
     source_fingerprint,
     summarize,
-    targets,
-    verify_boundaries,
     write_new_json,
 )
 from src.semantic import SemanticContent
@@ -45,6 +44,7 @@ from src.semantic import SemanticContent
 SOURCE_PATHS = [
     "scripts/research_v12.py",
     "scripts/prepare_research.py",
+    "scripts/benchmark_v3.py",
     "src/research_protocol.py",
     "src/research_models.py",
     "src/research_embeddings.py",
@@ -106,26 +106,13 @@ def load_inputs(directory, output, phase):
     movies, events, _ = canonical_catalog(movies, events)
     train, validation, test = temporal_split(events)
     old = json.loads(historical.read_text(encoding="utf-8"))
-    verify_boundaries(
-        train,
-        validation,
-        test,
-        manifest["validation_user_ids"],
-        manifest["test_user_ids"],
-        set(old["validation_user_ids"]) | set(old["test_user_ids"]),
-    )
-    reserved = set(manifest["validation_user_ids"]) | set(manifest["test_user_ids"])
-    past, future = (
-        (train, validation)
-        if phase == "validation"
-        else (pd.concat([train, validation], ignore_index=True), test)
-    )
-    wanted = manifest["validation_user_ids" if phase == "validation" else "test_user_ids"]
-    users = targets(
-        past, future[future.user_id.isin(wanted)], set(), len(wanted), config["minimum_history"]
-    )
-    if [user.user_id for user in users] != wanted:
-        raise ValueError("Prepared cohort changed.")
+    _, val_users, test_users = derive_cohorts(train, validation, test, config, old)
+    cohorts = {"validation": val_users, "test": test_users}
+    for name, cohort in cohorts.items():
+        require_cohort([user.user_id for user in cohort], manifest, name)
+    reserved = {user.user_id for cohort in cohorts.values() for user in cohort}
+    past = train if phase == "validation" else pd.concat([train, validation], ignore_index=True)
+    users = cohorts["validation" if phase == "validation" else "test"]
     return manifest, movies, background(past, reserved), users
 
 

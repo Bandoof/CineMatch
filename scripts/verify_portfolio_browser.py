@@ -82,8 +82,22 @@ def verify(
             page.on("requestfailed", lambda r: failures.append({"url": r.url, "error": r.failure}))
 
         def settled(page):
-            page.locator('[data-testid="stStatusWidget"]').wait_for(state="hidden", timeout=30000)
-            page.wait_for_timeout(500)
+            """Wait until Streamlit has been connected and idle for 500 ms without a break.
+
+            The status widget is no proof of idleness: it appears only 500 ms into a rerun.
+            """
+            page.evaluate("() => { window.qaIdleSince = null; }")
+            page.wait_for_function(
+                """() => {
+                    const app = document.querySelector('[data-testid="stApp"]');
+                    const idle = app?.getAttribute('data-test-script-state') === 'notRunning'
+                        && app.getAttribute('data-test-connection-state') === 'CONNECTED';
+                    if (!idle) { window.qaIdleSince = null; return false; }
+                    window.qaIdleSince ??= performance.now();
+                    return performance.now() - window.qaIdleSince >= 500;
+                }""",
+                timeout=60000,
+            )
 
         def open_choice(widget):
             settled(page)
@@ -94,8 +108,20 @@ def verify(
         def expand(page, title):
             settled(page)
             label = page.get_by_text(title, exact=True)
-            if label.locator("xpath=ancestor::details[1]").get_attribute("open") is None:
+            details = label.locator("xpath=ancestor::details[1]")
+            if details.get_attribute("open") is None:
                 label.click()
+                # The panel slides open: a click on moving content can miss its target.
+                details.evaluate(
+                    """async (panel) => {
+                        let height = -1, since = performance.now();
+                        while (performance.now() - since < 300) {
+                            const now = panel.getBoundingClientRect().height;
+                            if (now !== height) { height = now; since = performance.now(); }
+                            await new Promise(requestAnimationFrame);
+                        }
+                    }"""
+                )
 
         observe(page)
 
@@ -103,6 +129,7 @@ def verify(
             page.get_by_role("button", name="Знайти свою історію", exact=True).wait_for(
                 timeout=60000
             )
+            settled(page)
             expect(page.get_by_text("Демо-режим · Деталі", exact=True)).to_be_visible()
             if (
                 no_artwork
@@ -400,6 +427,7 @@ def verify(
         query = page.get_by_role("textbox", name="Назва, рік або частина назви", exact=True)
         query.fill("Останні з нас")
         query.press("Enter")
+        settled(page)
         page.locator(".st-key-card_search_-46562").get_by_role(
             "button", name="Детальніше", exact=True
         ).click()

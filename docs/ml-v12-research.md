@@ -17,9 +17,9 @@ the lost numerical experiment report.
 | Evidence | Recovery finding |
 | --- | --- |
 | Frozen search config | Saved; matches manifest config and canonical SHA-256 |
-| Dataset/cohort manifest | Saved; 171 validation and 326 test IDs, mutually disjoint and outside 701 historical targets |
+| Dataset/cohort manifest | Saved as counts and SHA-256 of the sorted IDs: 171 validation and 326 test users, mutually disjoint and outside 701 historical targets |
 | MovieLens inputs | Official archive downloaded separately; archive and three input hashes match |
-| Historical benchmark files | All 11 hashes match baseline; no historical files replaced |
+| Historical benchmark files | All 11 hashes match baseline. On 2026-12-28 user ID lists in `ml_v3.json`, `metrics.json` and `expanded_metrics.json` were replaced by a count and digest; no other value changed, and the original hashes stay in `ml_v12_baseline.json` |
 | Research runner | Saved; synthetic selection/final pipeline and exclusive-access regression tests pass |
 | MiniLM encoder | Saved; both real pinned-weight CPU integration tests pass in recovery |
 | Faithful explanations | Saved; bilingual attribution and movie/series fallback tests |
@@ -39,7 +39,7 @@ recovery request is the only available source for the final outcome statements.
 
 See [original methodology](ml-v12-evaluation.md) and
 [integrity receipt](../reports/ml_v12_integrity.json). The receipt verifies saved
-IDs/counts and bytes; it does not repeat future-label eligibility calculations
+counts, ID digests and bytes; it does not repeat future-label eligibility calculations
 or prove that an unavailable run executed the protocol correctly.
 
 The manifest records MovieLens 1M: 1,000,209 events, 6,040 users and 3,883 catalog
