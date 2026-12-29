@@ -166,7 +166,7 @@ an offline research workflow. [Implemented architecture](docs/architecture-v14.m
 
 ## Quality and measured limits / Якість і вимірювання
 
-268 local tests passed and 3 skipped (Windows, Python 3.11, 2026-12-27; the skips
+273 local tests passed and 3 skipped (Windows, Python 3.11, 2026-12-28; the skips
 need the real public pack or optional weights). Linux 3.11/3.12 and Windows 3.11, Ruff,
 configured Mypy, pre-commit, audits and CodeQL are checked. Real browser coverage
 includes desktop/mobile/tablet, Ukrainian search, filters, rating, Undo, two
