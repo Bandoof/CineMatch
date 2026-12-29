@@ -1,8 +1,8 @@
 # Protocol 4: candidate plan and its approval
 
 The repository owner approved this plan on **2026-12-29** with the four changes listed below.
-**No candidate has been scored yet.** Every run needs a separate permission, and the final
-cohort stays locked.
+It was run once, on the same day: see [Result](#result). Every run needs a separate permission,
+and the final cohort stays locked.
 
 - Criterion: [configs/ml-v4.json](../configs/ml-v4.json), SHA-256
   `41a0ea41c905689bb4aec4da55ba6e0dcac5d99c9dba9b033d6bd9ffa500b571`, not changed.
@@ -182,8 +182,24 @@ were scored, and no quality metric was printed.
 | References and AdaptiveCount, 13 models | 23.6 s | 33.4 ms | 284 MB |
 | Item-KNN | 0.5 s | 222.7 ms | 238 MB |
 
-Estimate for the whole run with three processes: about 25 minutes and up to 3.5 GB of free memory.
-**Not measured:** the whole run, the memory of its main process, and the quality of any candidate.
+Estimate before the run: about 25 minutes and up to 3.5 GB of free memory. The run itself took
+1009 seconds, and its processes together used at most 1.9 GB (working set).
+
+## Result
+
+All 40 configurations of the budget are used and none failed. By the rule above the chosen model is
+**iALS 32, alpha 0.4, reg 100** and the strongest simple baseline is **GenrePopularWeighted**. The
+stop rule was passed. The final cohort was **not scored**: development numbers do not establish an
+improvement of CineMatch recommendations.
+
+Secondary metrics: Precision@10, novelty, diversity and catalogue coverage. Only their means are
+reported, without intervals, and they never change the verdict.
+
+- All configurations: [report](../reports/ml_v4_candidates.md),
+  [JSON](../reports/ml_v4_candidates.json).
+- Record of the choice, hashes and intervals: [report](../reports/ml_v4_selection.md),
+  [JSON](../reports/ml_v4_selection.json).
+- Values fixed for the final run: [configs/ml-v4-final.json](../configs/ml-v4-final.json).
 
 ## Reproduce
 
@@ -193,3 +209,6 @@ Needs the owner's permission, local MovieLens 1M files and the frozen content sn
 OPENBLAS_NUM_THREADS=1 python -m scripts.candidates_v4 --data-dir data/ml-1m --content data/metadata/content.json --rows candidates.pkl
 python -m scripts.report_candidates_v4 --rows candidates.pkl
 ```
+
+`scripts/selection_v4.py` writes the record of the choice from the stored rows of that run. It fits
+no model.

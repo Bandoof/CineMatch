@@ -1,0 +1,427 @@
+{
+  "protocol_version": 4,
+  "status": "Development only, descriptive. The final cohort was not scored.",
+  "choice": {
+    "final_model": "iALS 32, alpha 0.4, reg 100",
+    "strongest_simple_baseline": "GenrePopularWeighted",
+    "second_simple_baseline": [
+      "MostPopular",
+      "GenrePopularFilter"
+    ],
+    "final_run_may_be_prepared": true,
+    "development_picks_another": [
+      "final model",
+      "strongest simple baseline"
+    ],
+    "development_choice": {
+      "final model": "AdaptiveCount log, 0.25/0.25/0.5",
+      "strongest simple baseline": "GenrePopularFilter"
+    }
+  },
+  "run": {
+    "started": "2026-12-29T22:31:20+02:00",
+    "commit": "41cff0b04f9ee48393950a3ecf4c034f72f4a774",
+    "dirty_before": "",
+    "plan_sha256": "47dece5e33b6c927ae91b7ef9b11012e40c1033fb84c2cde2d04d6ec35ced4d4",
+    "config_sha256": "41a0ea41c905689bb4aec4da55ba6e0dcac5d99c9dba9b033d6bd9ffa500b571",
+    "python": "3.11.9",
+    "workers": 3,
+    "free_memory_before_mb": 3947,
+    "exit_code": 0,
+    "seconds": 1008.9,
+    "peak": {
+      "tree_working_set_mb": 1896,
+      "tree_private_mb": 2199,
+      "one_process_working_set_mb": 802,
+      "lowest_free_system_mb": 2359,
+      "processes_at_peak": 5
+    },
+    "metrics_written": true,
+    "report_exit_code": 0,
+    "finished": "2026-12-29T22:48:25+02:00",
+    "dirty_after": "",
+    "commit_after": "41cff0b04f9ee48393950a3ecf4c034f72f4a774"
+  },
+  "sha256": {
+    "configs/ml-v4.json": "41a0ea41c905689bb4aec4da55ba6e0dcac5d99c9dba9b033d6bd9ffa500b571",
+    "configs/ml-v4-candidates.json": "47dece5e33b6c927ae91b7ef9b11012e40c1033fb84c2cde2d04d6ec35ced4d4",
+    "rows.candidates.pkl": "c16b0ef08a3e57435a4cb94722c460cd4e5ec3b543f0267619fef6095f604ec8",
+    "ml_v4_candidates.json": "f50258bf3db7c0a7f6e0fedb1815a3c0d36e2ed511143500d843a03e900a5963",
+    "ml_v4_candidates.md": "93fba8b07fbf7d1f253757284ea302618296656768748f6b7166a4d654b3f081",
+    "run.json": "5c319469a839d6a7f502286f2f398ff4eebce1da79a87a0d9cbfd6d7ddc721ca"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261229,
+    "unit": "user",
+    "method": "paired percentile"
+  },
+  "intervals": {
+    "development2": {
+      "Popularity": {
+        "mean of 3, 5 and 10 seeds": {
+          "ndcg": {
+            "model": 0.31952265971243976,
+            "reference": 0.17865573278628677,
+            "difference": 0.14086692692615294,
+            "interval": [
+              0.125728648702136,
+              0.15602745637982177
+            ],
+            "level": 0.95
+          },
+          "recall": {
+            "model": 0.07164972754399232,
+            "reference": 0.028557399874330907,
+            "difference": 0.0430923276696614,
+            "interval": [
+              0.037986115906880086,
+              0.04828210241570971
+            ],
+            "level": 0.95
+          }
+        },
+        "3 seeds": {
+          "ndcg": {
+            "model": 0.2969918116619297,
+            "reference": 0.17714655601170468,
+            "difference": 0.11984525565022512,
+            "interval": [
+              0.09916111014533119,
+              0.14117723625231154
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.07031870154411082,
+            "reference": 0.02826928510127276,
+            "difference": 0.04204941644283808,
+            "interval": [
+              0.034720933282132764,
+              0.049620122186490534
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "5 seeds": {
+          "ndcg": {
+            "model": 0.3196655322006245,
+            "reference": 0.17810289014713013,
+            "difference": 0.14156264205349434,
+            "interval": [
+              0.12112929580249754,
+              0.16156097036748274
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.07405721740835279,
+            "reference": 0.028399707540518727,
+            "difference": 0.045657509867834054,
+            "interval": [
+              0.038400246851431966,
+              0.053237361493709306
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "10 seeds": {
+          "ndcg": {
+            "model": 0.3419106352747649,
+            "reference": 0.1807177522000255,
+            "difference": 0.16119288307473936,
+            "interval": [
+              0.14326270802615057,
+              0.1807860285373797
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.07057326367951332,
+            "reference": 0.029003206981201242,
+            "difference": 0.04157005669831207,
+            "interval": [
+              0.03592527742842304,
+              0.0474057381131418
+            ],
+            "level": 0.9833333333333333
+          }
+        }
+      },
+      "GenrePopularWeighted": {
+        "mean of 3, 5 and 10 seeds": {
+          "ndcg": {
+            "model": 0.31952265971243976,
+            "reference": 0.2919883646239317,
+            "difference": 0.02753429508850805,
+            "interval": [
+              0.015198738834061833,
+              0.03914624178842486
+            ],
+            "level": 0.95
+          },
+          "recall": {
+            "model": 0.07164972754399232,
+            "reference": 0.05987495373955726,
+            "difference": 0.011774773804435043,
+            "interval": [
+              0.007632151657552916,
+              0.015940069271947677
+            ],
+            "level": 0.95
+          }
+        },
+        "3 seeds": {
+          "ndcg": {
+            "model": 0.2969918116619297,
+            "reference": 0.27698404380552044,
+            "difference": 0.020007767856409356,
+            "interval": [
+              0.0004388993505969699,
+              0.03822239218313097
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.07031870154411082,
+            "reference": 0.05893279230250575,
+            "difference": 0.011385909241605088,
+            "interval": [
+              0.004699178193425123,
+              0.017799582822616667
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "5 seeds": {
+          "ndcg": {
+            "model": 0.3196655322006245,
+            "reference": 0.29047661612877995,
+            "difference": 0.029188916071844505,
+            "interval": [
+              0.010110284141298897,
+              0.04614177629131112
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.07405721740835279,
+            "reference": 0.0600993478816285,
+            "difference": 0.013957869526724285,
+            "interval": [
+              0.007904128446696135,
+              0.02010309078837174
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "10 seeds": {
+          "ndcg": {
+            "model": 0.3419106352747649,
+            "reference": 0.3085044339374946,
+            "difference": 0.03340620133727027,
+            "interval": [
+              0.01791194339915091,
+              0.048931581883083955
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.07057326367951332,
+            "reference": 0.06059272103453755,
+            "difference": 0.009980542644975762,
+            "interval": [
+              0.004960534502939052,
+              0.015070995937593817
+            ],
+            "level": 0.9833333333333333
+          }
+        }
+      },
+      "users": 800
+    },
+    "development": {
+      "Popularity": {
+        "mean of 3, 5 and 10 seeds": {
+          "ndcg": {
+            "model": 0.546087168021702,
+            "reference": 0.39763311332133106,
+            "difference": 0.14845405470037085,
+            "interval": [
+              0.13621393243154575,
+              0.16074264420933812
+            ],
+            "level": 0.95
+          },
+          "recall": {
+            "model": 0.044925861340490855,
+            "reference": 0.028241097946643454,
+            "difference": 0.016684763393847408,
+            "interval": [
+              0.014877931826879994,
+              0.018441070518770336
+            ],
+            "level": 0.95
+          }
+        },
+        "3 seeds": {
+          "ndcg": {
+            "model": 0.4937574473317572,
+            "reference": 0.3942352048235049,
+            "difference": 0.09952224250825234,
+            "interval": [
+              0.08170277414361254,
+              0.11700081426915508
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.04056705469898711,
+            "reference": 0.028016515835807127,
+            "difference": 0.01255053886317998,
+            "interval": [
+              0.009957497450995612,
+              0.01516343506627672
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "5 seeds": {
+          "ndcg": {
+            "model": 0.538765187085648,
+            "reference": 0.3965183141477865,
+            "difference": 0.14224687293786156,
+            "interval": [
+              0.12527840383194958,
+              0.1580534245676905
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.044483941481615566,
+            "reference": 0.02814468881403531,
+            "difference": 0.01633925266758026,
+            "interval": [
+              0.013977971778124522,
+              0.01876665635941052
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "10 seeds": {
+          "ndcg": {
+            "model": 0.6057388696477006,
+            "reference": 0.40214582099270196,
+            "difference": 0.20359304865499867,
+            "interval": [
+              0.1874487057603105,
+              0.21803388595617662
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.049726587840869904,
+            "reference": 0.028562089190087916,
+            "difference": 0.021164498650781984,
+            "interval": [
+              0.018914318222985994,
+              0.02343891614962393
+            ],
+            "level": 0.9833333333333333
+          }
+        }
+      },
+      "GenrePopularWeighted": {
+        "mean of 3, 5 and 10 seeds": {
+          "ndcg": {
+            "model": 0.546087168021702,
+            "reference": 0.5143146910526742,
+            "difference": 0.03177247696902764,
+            "interval": [
+              0.022783755850347375,
+              0.04086675486512846
+            ],
+            "level": 0.95
+          },
+          "recall": {
+            "model": 0.044925861340490855,
+            "reference": 0.0406160930546783,
+            "difference": 0.004309768285812552,
+            "interval": [
+              0.0029214050972376383,
+              0.005624518993886349
+            ],
+            "level": 0.95
+          }
+        },
+        "3 seeds": {
+          "ndcg": {
+            "model": 0.4937574473317572,
+            "reference": 0.48440788100109156,
+            "difference": 0.009349566330665665,
+            "interval": [
+              -0.00453342138812655,
+              0.02416267190612881
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.04056705469898711,
+            "reference": 0.038193925669061324,
+            "difference": 0.0023731290299257874,
+            "interval": [
+              0.0003024474731903437,
+              0.004424895044465147
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "5 seeds": {
+          "ndcg": {
+            "model": 0.538765187085648,
+            "reference": 0.5116968398227386,
+            "difference": 0.027068347262909354,
+            "interval": [
+              0.012475475187018569,
+              0.04022060285620816
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.044483941481615566,
+            "reference": 0.040249177375233806,
+            "difference": 0.004234764106381769,
+            "interval": [
+              0.0021550381182406475,
+              0.006179125326358276
+            ],
+            "level": 0.9833333333333333
+          }
+        },
+        "10 seeds": {
+          "ndcg": {
+            "model": 0.6057388696477006,
+            "reference": 0.5468393523341928,
+            "difference": 0.05889951731350789,
+            "interval": [
+              0.047015417028575805,
+              0.0706338308186163
+            ],
+            "level": 0.9833333333333333
+          },
+          "recall": {
+            "model": 0.049726587840869904,
+            "reference": 0.043405176119739805,
+            "difference": 0.006321411721130099,
+            "interval": [
+              0.00455138151930766,
+              0.008213265907006443
+            ],
+            "level": 0.9833333333333333
+          }
+        }
+      },
+      "users": 1198
+    }
+  }
+}

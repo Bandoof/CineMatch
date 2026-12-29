@@ -114,7 +114,9 @@ selected, and none comes close to GenrePopularFilter.
 - Some development users chose the Adaptive weights in v3.
 - Item-KNN scores below Random with 10 seeds. Its top 10 is full of rarely rated films with a
   predicted rating of 5; the model has no minimum support. It was not changed.
-- Catalogue coverage has no interval. Offline ranking is not user satisfaction.
+- Secondary metrics: Precision@10, novelty, diversity and catalogue coverage. Only their means are
+  reported, without intervals, and they never change the verdict.
+- Offline ranking is not user satisfaction.
 - The v1.2 "+17.8%" claim remains unverified.
 
 ## Reproduce
@@ -127,4 +129,18 @@ python -m scripts.report_v4 --rows rows.pkl
 ```
 
 About 5.5 minutes with 6 processes on a Ryzen 5 5500H. `rows.pkl` has per-user rows without
-IDs; keep it out of git. The scripts have no option to score the final cohort.
+IDs; keep it out of git. These two scripts have no option to score the final cohort.
+
+## The final run
+
+**Not approved and not made.** `scripts/final_v4.py` is the only code that can score the final
+cohort, once. Its 12 points are fixed in [configs/ml-v4-final.json](../configs/ml-v4-final.json).
+The script refuses to start without the SHA-256 of that file and
+`docs/ml-v4-final-approval.json`, committed in HEAD, that names the same hash. It also refuses if
+the code, packages, repository, data or training sets differ from the manifest, or if a final result
+exists. The result is published whatever the verdict.
+
+The session writes the approval file on the written command of the owner. The evidence is its commit
+in a separate small pull request and the merge of that pull request by the owner. The script cannot
+check who wrote or merged it: these are safeguards against mistakes, not protection from someone who
+edits the script.
