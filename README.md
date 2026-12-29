@@ -53,8 +53,9 @@ Popularity.
   and the intervals do not cover shift after deployment. The demo app does not run
   this experiment.
 
-Українською: персоналізація перемагає популярність лише після 3 оцінок (змішана
-політика Adaptive); окремий ALS статистично не відрізняється від популярності.
+Українською: персоналізація перемагає Popularity (баєсівську середню оцінку, не
+кількість переглядів) лише після 3 оцінок (змішана політика Adaptive); окремий ALS
+статистично не відрізняється від Popularity.
 Відтворення 15.11.2026 однією командою дало ті самі числа для Popularity і ALS;
 через новий знімок Вікіпедії Adaptive після 3 оцінок має 0.0736, інтервал
 [+0.0019, +0.0140] — нуль, як і раніше, не входить.
@@ -154,7 +155,7 @@ Ruff/Mypy/pre-commit · optional Playwright/axe · Docker · GitHub Actions/Code
 | Collaborative | Biased matrix factorization, ALS-style solves / Матрична факторизація зі зміщеннями |
 | Item-KNN | Item-neighbor rating similarity / Схожість оцінених фільмів |
 | Content-based | Genre affinity / Жанрова схожість |
-| Popularity | Historical community ratings/counts / Історична якість спільноти |
+| Popularity | Bayesian weighted mean rating, not a view count / Баєсівська середня оцінка, не кількість переглядів |
 | Hybrid | Existing collaborative/content combination / Наявне поєднання сигналів |
 | Semantic | Optional TF-IDF + LSA artifacts; explicit fallback / Текстові артефакти або позначений резерв |
 | Adaptive | Existing optional mixing policy; default quality fallback / Наявна політика або резерв за якістю |
@@ -208,8 +209,8 @@ was reviewed; complete third-party legal compliance is not claimed.
   Popularity is small and depends on the content snapshot; for Recall@10 no advantage
   is established. The v1.2 result that could not be verified is labelled as
   unverified, and negative findings are documented (for example, collaborative
-  filtering alone shows no established improvement over a popularity baseline for
-  simulated new users).
+  filtering alone shows no established improvement over Popularity (Bayesian mean
+  rating) for simulated new users).
 - **Reproducibility.** The main experiment runs from one command and compares against
   recorded results; ALS hyperparameters live in one config file. Wikipedia text is
   rebuilt from live pages, so text-based results can differ slightly.
@@ -236,7 +237,8 @@ was reviewed; complete third-party legal compliance is not claimed.
   NDCG@10 мала й залежить від знімка вмісту; за Recall@10 перевагу не встановлено.
   Результат v1.2, який не вдалося перевірити, позначено як непідтверджений, негативні
   висновки задокументовано (наприклад, сама колаборативна фільтрація не має доведеної
-  переваги над популярністю для змодельованих нових користувачів).
+  переваги над Popularity (баєсівська середня оцінка) для змодельованих нових
+  користувачів).
 - **Відтворюваність.** Головний експеримент запускається однією командою і порівнюється
   із записаними результатами; гіперпараметри ALS зібрано в одному конфігу. Тексти
   Вікіпедії завантажуються наново, тому результати, що від них залежать, можуть трохи
