@@ -9,6 +9,7 @@ import numpy as np
 import streamlit as st
 
 from app import memory as local_memory
+from app import research_page
 from app.catalog_explorer import provider_client, provider_credits, save_catalog
 from app.cinematic_artwork import original_artwork
 from app.recommender import ALGORITHMS
@@ -18,7 +19,7 @@ from src.catalog_view import CatalogView
 from src.discovery import discovery_queue
 from src.discovery_collections import collections
 from src.discovery_search import SearchIndex, catalog_records
-from src.i18n import genre_name, model_name, tr
+from src.i18n import genre_name, tr
 from src.library_actions import change, undo
 from src.metadata import trusted_url
 from src.modern_catalog import IMAGE_HOSTS, ModernCatalog
@@ -788,6 +789,10 @@ def details(view, directory, mid):
     cards(view, similar, "similar")
 
 
+def default_algorithm():
+    return "Collaborative" if portfolio.enabled(st.session_state) else ALGORITHMS[0]
+
+
 def for_you(view):
     st.title(s("Кіно у вашому смаку", "Cinema for your taste"))
     if not st.session_state.ratings:
@@ -836,13 +841,13 @@ def for_you(view):
             )
     if view.base is not None:
         ui_language = language()
-        if portfolio.enabled(st.session_state) and "for_you_algorithm" not in st.session_state:
-            st.session_state.for_you_algorithm = "Collaborative"
+        if "for_you_algorithm" not in st.session_state:
+            st.session_state.for_you_algorithm = default_algorithm()
         algorithm = st.selectbox(
             s("Алгоритм рекомендацій", "Recommendation algorithm"),
             ALGORITHMS,
             key="for_you_algorithm",
-            format_func=lambda value: f"{value} · {model_name(value, ui_language)}",
+            format_func=lambda value: research_page.mode_label(view.base, value, ui_language),
         )
         results = view.recommend_known(
             st.session_state.ratings,
@@ -859,8 +864,8 @@ def for_you(view):
         if algorithm == "Adaptive" and not view.base.has_learned_policy:
             st.caption(
                 s(
-                    "Навчену Adaptive-політику не підключено: для відомих фільмів діє резервний підбір за якістю спільноти. Для матричної факторизації виберіть Collaborative.",
-                    "No learned Adaptive policy is connected: known films use the community-quality fallback. Select Collaborative for matrix factorization.",
+                    "Навчену Adaptive-політику не підключено: для відомих фільмів режим показує зважену середню оцінку. Для матричної факторизації виберіть Collaborative.",
+                    "No learned Adaptive policy is connected: known films use the weighted average rating. Select Collaborative for matrix factorization.",
                 )
             )
         if algorithm == "Semantic" and view.base.semantic is None:
@@ -873,8 +878,8 @@ def for_you(view):
         if portfolio.enabled(st.session_state) and not view.known_profile(st.session_state.ratings):
             st.info(
                 s(
-                    "Оцініть хоча б один фільм зі знайомого каталогу для ML-персоналізації. Поки що показуємо популярне.",
-                    "Rate at least one known-catalog film for ML personalization. Showing popularity for now.",
+                    "Оцініть хоча б один фільм зі знайомого каталогу для ML-персоналізації. Поки що показуємо фільми з найвищою зваженою середньою оцінкою.",
+                    "Rate at least one known-catalog film for ML personalization. Showing films with the highest weighted average rating for now.",
                 )
             )
         st.caption(
@@ -1099,28 +1104,18 @@ def library(view):
 
 
 def research(view):
-    st.title(s("Лабораторія рекомендацій", "Recommendation lab"))
-    st.info(
-        s(
-            "Історичні +17,8% не підтверджено. Cohort v1.2 із 326 користувачів уже використано; це не новий holdout.",
-            "Historical +17.8% is unverified. The 326-user v1.2 cohort is already consumed; it is not a new holdout.",
-        )
-    )
+    research_page.render(view.base, default_algorithm(), language())
     if view.base is None:
-        st.caption(
-            s(
-                "Дослідження доступні з локальним MovieLens-каталогом.",
-                "Research is available with the local MovieLens catalog.",
-            )
-        )
         return
     from app.ml_lab import render
 
+    st.divider()
+    st.subheader(s("Спробуйте на своїх оцінках", "Try it on your ratings"))
     algorithm = choice(
         s("Алгоритм", "Algorithm"),
         ALGORITHMS,
         key="algorithm",
-        labels={v: model_name(v, language()) for v in ALGORITHMS},
+        labels={v: research_page.mode_label(view.base, v, language()) for v in ALGORITHMS},
     )
     minimum = st.select_slider(
         s("Мінімум оцінок MovieLens", "Minimum MovieLens ratings"),
@@ -1151,6 +1146,7 @@ def research(view):
             filters,
             lambda key, **args: tr(key, language(), **args),
             language(),
+            standalone=False,
         )
     finally:
         if previous is not None:

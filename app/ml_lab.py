@@ -5,9 +5,11 @@ import streamlit as st
 from src.i18n import model_name
 
 
-def render(engine, profile, algorithm, filters, t, language):
+def render(engine, profile, algorithm, filters, t, language, standalone=True):
+    """The Research page (standalone=False) already describes the modes and the studies."""
     st.subheader(t("ml_explain"))
-    st.write(t("ml_method"))
+    if standalone or engine.semantic is not None:
+        st.write(t("ml_method"))
     st.caption(t("learning_from"))
     if engine.semantic is not None:
         a, b, c = st.columns(3)
@@ -39,9 +41,11 @@ def render(engine, profile, algorithm, filters, t, language):
         st.caption(t("change_scope"))
     else:
         st.info(t("try_feedback"))
+    report = getattr(engine, "ml_report", None)
+    if report is None and not standalone:
+        return
     st.divider()
     st.subheader(t("ml_compare"))
-    report = getattr(engine, "ml_report", None)
     if report is None:
         st.info(t("ml_no_report"))
         return

@@ -32,7 +32,8 @@ in Git. No public release of the pack has been authorized.
 Without a valid prepared pack, For You explicitly shows genre/provider-quality
 heuristics. With it, Known catalog defaults to Collaborative using the original engine; modern
 movies remain a separately disclosed heuristic. Neither is presented as a newly
-verified scientific improvement. Research repeats the +17.8% unverified warning.
+verified scientific improvement. Research first says what the app uses now, then shows
+the v3 and v4 study results with their limits; the v4 model is not in the app.
 
 ## Threat model and tested boundaries
 
