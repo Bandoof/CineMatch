@@ -5,6 +5,7 @@ results, and tests/test_research_page.py checks each of them against the interva
 """
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 import streamlit as st
@@ -147,6 +148,15 @@ def v3_facts(report):
     return report["test_users"], rows
 
 
+def v3_repeat_facts(report):
+    """Adaptive after three ratings in the repeated run, and the day of that run."""
+    mixed, popular, interval = v3_facts(report)[1][0][2:]
+    recall = report["bootstrap"]["3"]["paired_vs_popularity_95"]["Adaptive"]["recall@10"]
+    if conclusion(interval) != "better" or conclusion(recall) != "unclear":
+        raise ValueError("The page's sentences about the repeated run would not fit it")
+    return datetime.fromisoformat(report["generated_utc"]), mixed, popular, interval
+
+
 def v4_facts(report):
     def pick(group, reference):
         return group[reference]["ndcg"]["difference"], group[reference]["ndcg"]["interval"]
@@ -210,6 +220,27 @@ def render_current(engine, default, language):
     )
 
 
+def repeated_v3(advantage, language):
+    """Describe the repeated run only when it shows a smaller advantage than the recorded one."""
+    uk = language == "uk"
+    repeat = facts("ml_v3_repro.json", v3_repeat_facts)
+    if repeat is None or repeat[1] - repeat[2] >= advantage:
+        return (
+            "- Звіт повторного запуску v3 зараз недоступний."
+            if uk
+            else "- The report of the repeated v3 run is not available now."
+        )
+    day, mixed, popular, interval = repeat
+    mixed, popular = number(mixed, language), number(popular, language)
+    if uk:
+        date = f"{day:%d.%m}"
+        return f"""- **Повторний запуск {date}** показав меншу перевагу: {mixed} проти {popular}, інтервал різниці {between(interval, language)}. Її розмір залежить від знімка вмісту, тобто від версії описів фільмів.
+- За іншою мірою, Recall@10, переваги Adaptive **не встановлено** (повторний запуск {date})."""
+    date = f"{day.day} {day:%B}"
+    return f"""- The **repeated run of {date}** showed a smaller advantage: {mixed} against {popular}, difference interval {between(interval, language)}. Its size depends on the content snapshot, that is, on the version of the film descriptions.
+- By another measure, Recall@10, an advantage of Adaptive is **not established** (repeated run of {date})."""
+
+
 def render_v3(engine, language):
     uk = language == "uk"
     st.markdown(
@@ -223,20 +254,22 @@ def render_v3(engine, language):
         return
     users, rows = study
     mixed, popular = (number(value, language) for value in rows[0][2:4])
+    lowest = number(rows[0][4][0], language, signed=True)
+    repeat = repeated_v3(rows[0][2] - rows[0][3], language)
     st.markdown(
         f"""Перевірка на {users} людях; порівняння з Popularity.
 
-- Після **3 оцінок** Adaptive **краща**: {mixed} проти {popular} за NDCG@10.
+- Після **3 оцінок** Adaptive **трохи краща**: {mixed} проти {popular} за NDCG@10. Нижня межа інтервалу різниці ледь вища за нуль: {lowest}.
+{repeat}
 - Після **5 і 10 оцінок** різниці **немає**: найкращою сумішшю виявилася сама Popularity.
-- Окремий режим Collaborative **не має встановленої переваги** над Popularity.
-- За іншою мірою, Recall@10, переваги Adaptive **не встановлено** (повторний запуск v3)."""
+- Окремий режим Collaborative **не має встановленої переваги** над Popularity."""
         if uk
         else f"""Checked on {users} people; compared with Popularity.
 
-- After **3 ratings** Adaptive is **better**: {mixed} against {popular} NDCG@10.
+- After **3 ratings** Adaptive is **slightly better**: {mixed} against {popular} NDCG@10. The lower end of the difference interval is barely above zero: {lowest}.
+{repeat}
 - After **5 and 10 ratings** there is **no difference**: the best mix was Popularity itself.
-- Collaborative alone has **no established advantage** over Popularity.
-- By another measure, Recall@10, an advantage of Adaptive is **not established** (repeated v3 run)."""
+- Collaborative alone has **no established advantage** over Popularity."""
     )
     if engine is not None and engine.has_learned_policy:
         st.caption(
