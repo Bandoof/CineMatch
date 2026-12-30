@@ -19,7 +19,7 @@ reset, independent visitor sessions). The free host sleeps when idle; on 2026-11
 the first visit needed a wake-up click. Preferences are synthetic and temporary.
 Catalog sources: Wikidata (CC0) and TVmaze (CC BY-SA); TMDB is disabled because its
 API terms forbid ML/AI applications ([details](docs/catalog-providers.md)).
-Tests: 273 passed, 3 skipped (local Windows, Python 3.11, 2026-12-28).
+Tests: 388 passed, 4 skipped (local Windows, Python 3.11, 2026-12-30).
 
 [Quick start / Запуск](#quick-start--швидкий-старт) ·
 [Engineering case study / Кейс](docs/portfolio-case-study.md) ·
@@ -59,6 +59,38 @@ Popularity.
 Відтворення 15.11.2026 однією командою дало ті самі числа для Popularity і ALS;
 через новий знімок Вікіпедії Adaptive після 3 оцінок має 0.0736, інтервал
 [+0.0019, +0.0140] — нуль, як і раніше, не входить.
+
+#### Protocol v4 / Протокол v4
+
+Separate offline experiment on MovieLens 1M, registered before the run
+([report](reports/ml_v4_final.md), [protocol](docs/ml-v4-protocol.md)): **2400 simulated
+new users** who had never been scored before, one run on 2026-12-30. The table shows
+the iALS model minus each baseline, averaged over 3, 5 and 10 ratings, with paired 95%
+bootstrap intervals.
+
+| iALS minus | NDCG@10 | Recall@10 |
+|---|---|---|
+| Popularity | +0.1403 [+0.1316, +0.1495] | +0.0446 [+0.0414, +0.0477] |
+| GenrePopularWeighted | +0.0127 [+0.0055, +0.0198] | +0.0114 [+0.0088, +0.0141] |
+
+- In this pre-registered offline protocol the iALS model **outperformed both baselines** on
+  NDCG@10 and Recall@10.
+- The advantage over the strong simple baseline, GenrePopularWeighted, is **small** and
+  shows with **10 ratings**. With **3 and 5 ratings** it is **not established** on NDCG@10.
+- For the future after 24 hours this advantage is **not established**; long-term taste was
+  not evaluated.
+- **The v4 model is not in the app.**
+- Popularity is a weighted average rating, not a view count. GenrePopularWeighted lists
+  the most often rated films of similar genres. The v3 and v4 rules differ, so their
+  numbers must not be compared.
+
+Українською: у попередньо зареєстрованому офлайн-протоколі модель iALS перевершила обидві
+базові лінії (Popularity і GenrePopularWeighted) за NDCG@10 і Recall@10 на 2400 раніше
+не оцінених симульованих нових користувачах. Перевага над сильною простою лінією
+(GenrePopularWeighted) мала й проявляється з 10 оцінками; з 3 і 5 оцінками за NDCG@10 її не
+встановлено; для майбутнього після 24 годин не встановлено; довгостроковий смак не
+оцінювався; моделі v4 у застосунку немає. Popularity тут — зважена середня оцінка, а не
+кількість переглядів. Числа v3 і v4 не можна порівнювати між собою: правила різні.
 
 Dataset: F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets:
 History and Context. *ACM Transactions on Interactive Intelligent Systems (TiiS)*
@@ -167,8 +199,9 @@ an offline research workflow. [Implemented architecture](docs/architecture-v14.m
 
 ## Quality and measured limits / Якість і вимірювання
 
-273 local tests passed and 3 skipped (Windows, Python 3.11, 2026-12-28; the skips
-need the real public pack or optional weights). Linux 3.11/3.12 and Windows 3.11, Ruff,
+388 local tests passed and 4 skipped (Windows, Python 3.11, 2026-12-30; three skips
+need the real public pack or optional weights, and one check only applied before the
+final v4 run). Linux 3.11/3.12 and Windows 3.11, Ruff,
 configured Mypy, pre-commit, audits and CodeQL are checked. Real browser coverage
 includes desktop/mobile/tablet, Ukrainian search, filters, rating, Undo, two
 visitors, reset, refresh and internet-offline metadata. Basic axe checks do not
