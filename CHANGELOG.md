@@ -6,6 +6,7 @@
 - Mode names say what runs: without its model Adaptive is labelled as the weighted average rating and Semantic as by genre. "Popularity" is named a weighted average rating (Bayesian mean), not a number of views. Algorithms and scores are unchanged.
 - The historical +17.8% note is removed from the page; the claim stays **unverified** in the entries below.
 - `src/i18n.py` now has LF line endings only.
+- Хеші маніфесту v4 перевіряються лише на коміті 54d24d2; src/i18n.py після PR #68 має LF.
 
 ## Unreleased — MovieLens user IDs removed from reports
 
