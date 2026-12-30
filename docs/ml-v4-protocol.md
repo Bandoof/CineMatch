@@ -1,7 +1,8 @@
 # Protocol 4: simple baselines and diagnostics
 
-Status, 2026-12-29: **development only**. The final cohort is locked and no model has
-scored it. Nothing here establishes an improvement of CineMatch recommendations.
+Status, 2026-12-30: the numbers below are **development only**. The final cohort was scored once,
+on 2026-12-30: see the [final report](../reports/ml_v4_final.md). Nothing here
+establishes an improvement of CineMatch recommendations.
 
 Rules and hashes: [configs/ml-v4.json](../configs/ml-v4.json). All numbers:
 [report](../reports/ml_v4_dev.md), [JSON](../reports/ml_v4_dev.json).
@@ -133,7 +134,8 @@ IDs; keep it out of git. These two scripts have no option to score the final coh
 
 ## The final run
 
-**Not approved and not made.** `scripts/final_v4.py` is the only code that can score the final
+**Approved and made once, on 2026-12-30:** [report](../reports/ml_v4_final.md),
+[JSON](../reports/ml_v4_final.json). `scripts/final_v4.py` is the only code that can score the final
 cohort, once. Its 12 points are fixed in [configs/ml-v4-final.json](../configs/ml-v4-final.json).
 The script refuses to start without the SHA-256 of that file and
 `docs/ml-v4-final-approval.json`, committed in HEAD, that names the same hash. It also refuses if

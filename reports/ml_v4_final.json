@@ -1,0 +1,575 @@
+{
+  "protocol_version": 4,
+  "cohort": "final",
+  "users": 2400,
+  "model": "iALS 32, alpha 0.4, reg 100",
+  "verdict": "success",
+  "primary": {
+    "Popularity": {
+      "ndcg": {
+        "difference": 0.14033476582636564,
+        "interval": [
+          0.13160016106705352,
+          0.14953142059504157
+        ]
+      },
+      "recall": {
+        "difference": 0.04455947623533697,
+        "interval": [
+          0.04138844909475677,
+          0.04773847098882919
+        ]
+      }
+    },
+    "GenrePopularWeighted": {
+      "ndcg": {
+        "difference": 0.012730017392846103,
+        "interval": [
+          0.005542728394106687,
+          0.019751862552600714
+        ]
+      },
+      "recall": {
+        "difference": 0.011381652587923325,
+        "interval": [
+          0.008778273528221397,
+          0.014081877803714176
+        ]
+      }
+    }
+  },
+  "reported_only": {
+    "MostPopular": {
+      "ndcg": {
+        "difference": 0.03593007896228426,
+        "interval": [
+          0.027235143126106108,
+          0.04428124428503813
+        ]
+      },
+      "recall": {
+        "difference": 0.021913299940295106,
+        "interval": [
+          0.018925330841441976,
+          0.02496913767239616
+        ]
+      }
+    },
+    "GenrePopularFilter": {
+      "ndcg": {
+        "difference": 0.027084375257018223,
+        "interval": [
+          0.018714021805647855,
+          0.03497608182084243
+        ]
+      },
+      "recall": {
+        "difference": 0.01847282312326234,
+        "interval": [
+          0.01561391367348057,
+          0.021374733830548436
+        ]
+      }
+    }
+  },
+  "macro": {
+    "iALS 32, alpha 0.4, reg 100": {
+      "ndcg": 0.31777951288138884,
+      "recall": 0.07374293130270729
+    },
+    "Popularity": {
+      "ndcg": 0.17744474705502314,
+      "recall": 0.02918345506737032
+    },
+    "GenrePopularWeighted": {
+      "ndcg": 0.30504949548854265,
+      "recall": 0.06236127871478396
+    },
+    "MostPopular": {
+      "ndcg": 0.2818494339191045,
+      "recall": 0.05182963136241219
+    },
+    "GenrePopularFilter": {
+      "ndcg": 0.29069513762437055,
+      "recall": 0.05527010817944496
+    }
+  },
+  "per_seed_count_98": {
+    "3 seeds minus Popularity": {
+      "ndcg": {
+        "difference": 0.11521514199512903,
+        "interval": [
+          0.10318746650750733,
+          0.127888481828134
+        ]
+      },
+      "recall": {
+        "difference": 0.0428667299193737,
+        "interval": [
+          0.038651246903077786,
+          0.04697298532984304
+        ]
+      }
+    },
+    "3 seeds minus GenrePopularWeighted": {
+      "ndcg": {
+        "difference": -0.001523644814841788,
+        "interval": [
+          -0.013751248888895848,
+          0.00987952509011012
+        ]
+      },
+      "recall": {
+        "difference": 0.010645866247697085,
+        "interval": [
+          0.006671335362848575,
+          0.014530329202355936
+        ]
+      }
+    },
+    "5 seeds minus Popularity": {
+      "ndcg": {
+        "difference": 0.1365576551566811,
+        "interval": [
+          0.12492038053351283,
+          0.14830139828569638
+        ]
+      },
+      "recall": {
+        "difference": 0.045302700023176566,
+        "interval": [
+          0.040910948065514166,
+          0.04977593459002633
+        ]
+      }
+    },
+    "5 seeds minus GenrePopularWeighted": {
+      "ndcg": {
+        "difference": 0.009152076185183124,
+        "interval": [
+          -0.0020486804090265507,
+          0.0191552556666548
+        ]
+      },
+      "recall": {
+        "difference": 0.011733324011687763,
+        "interval": [
+          0.008135507856316266,
+          0.015670368703939546
+        ]
+      }
+    },
+    "10 seeds minus Popularity": {
+      "ndcg": {
+        "difference": 0.16923150032728682,
+        "interval": [
+          0.15788328958361134,
+          0.18126099656056655
+        ]
+      },
+      "recall": {
+        "difference": 0.04550899876346065,
+        "interval": [
+          0.04171669018763464,
+          0.04961437967352002
+        ]
+      }
+    },
+    "10 seeds minus GenrePopularWeighted": {
+      "ndcg": {
+        "difference": 0.030561620808196976,
+        "interval": [
+          0.02178927776807838,
+          0.039248077237206955
+        ]
+      },
+      "recall": {
+        "difference": 0.01176576750438512,
+        "interval": [
+          0.008597133273467167,
+          0.015051881999372962
+        ]
+      }
+    }
+  },
+  "after_24_hours": {
+    "late": {
+      "users": 461,
+      "macro": {
+        "iALS 32, alpha 0.4, reg 100": {
+          "ndcg": 0.11326413460809404,
+          "recall": 0.040926441465047946
+        },
+        "Popularity": {
+          "ndcg": 0.09757450642657185,
+          "recall": 0.026231225204452115
+        },
+        "GenrePopularWeighted": {
+          "ndcg": 0.1184742677368659,
+          "recall": 0.039182365736399806
+        },
+        "MostPopular": {
+          "ndcg": 0.12435736971015708,
+          "recall": 0.03555393388183584
+        },
+        "GenrePopularFilter": {
+          "ndcg": 0.1252423832783597,
+          "recall": 0.03670887009830121
+        }
+      },
+      "minus": {
+        "Popularity": {
+          "ndcg": {
+            "difference": 0.015689628181522173,
+            "interval": [
+              0.0009152666252791741,
+              0.03005838616595357
+            ]
+          },
+          "recall": {
+            "difference": 0.014695216260595834,
+            "interval": [
+              0.004399708349045375,
+              0.026241189258244944
+            ]
+          }
+        },
+        "GenrePopularWeighted": {
+          "ndcg": {
+            "difference": -0.005210133128771833,
+            "interval": [
+              -0.016025045931908663,
+              0.005839041422709017
+            ]
+          },
+          "recall": {
+            "difference": 0.0017440757286481413,
+            "interval": [
+              -0.0063737597167735065,
+              0.011294800409966691
+            ]
+          }
+        },
+        "MostPopular": {
+          "ndcg": {
+            "difference": -0.011093235102063045,
+            "interval": [
+              -0.02506181029251723,
+              0.0027919147104707516
+            ]
+          },
+          "recall": {
+            "difference": 0.005372507583212105,
+            "interval": [
+              -0.0032801616250297694,
+              0.015231415874204238
+            ]
+          }
+        },
+        "GenrePopularFilter": {
+          "ndcg": {
+            "difference": -0.011978248670265668,
+            "interval": [
+              -0.025221751564153797,
+              0.0010731910065427174
+            ]
+          },
+          "recall": {
+            "difference": 0.004217571366746734,
+            "interval": [
+              -0.00384111917998664,
+              0.014141846373623462
+            ]
+          }
+        }
+      }
+    },
+    "late hidden": {
+      "users": 461,
+      "macro": {
+        "iALS 32, alpha 0.4, reg 100": {
+          "ndcg": 0.18575227120656487,
+          "recall": 0.06499221953768573
+        },
+        "Popularity": {
+          "ndcg": 0.11924252467764491,
+          "recall": 0.030997264230781755
+        },
+        "GenrePopularWeighted": {
+          "ndcg": 0.18258367301234457,
+          "recall": 0.05727120357600902
+        },
+        "MostPopular": {
+          "ndcg": 0.2058560937979888,
+          "recall": 0.06430708225315837
+        },
+        "GenrePopularFilter": {
+          "ndcg": 0.20407253113715232,
+          "recall": 0.0640420488448815
+        }
+      },
+      "minus": {
+        "Popularity": {
+          "ndcg": {
+            "difference": 0.06650974652891996,
+            "interval": [
+              0.04870130080433893,
+              0.08381658472257118
+            ]
+          },
+          "recall": {
+            "difference": 0.03399495530690399,
+            "interval": [
+              0.022068576199926984,
+              0.047271761230259
+            ]
+          }
+        },
+        "GenrePopularWeighted": {
+          "ndcg": {
+            "difference": 0.0031685981942202956,
+            "interval": [
+              -0.010624644600665124,
+              0.017477467793169457
+            ]
+          },
+          "recall": {
+            "difference": 0.00772101596167673,
+            "interval": [
+              -0.0018617023867002931,
+              0.01858301572312031
+            ]
+          }
+        },
+        "MostPopular": {
+          "ndcg": {
+            "difference": -0.0201038225914239,
+            "interval": [
+              -0.03741141936329637,
+              -0.002873770171931819
+            ]
+          },
+          "recall": {
+            "difference": 0.0006851372845273737,
+            "interval": [
+              -0.009940371611744292,
+              0.012352177406276733
+            ]
+          }
+        },
+        "GenrePopularFilter": {
+          "ndcg": {
+            "difference": -0.018320259930587404,
+            "interval": [
+              -0.034314878854137254,
+              -0.001989415687798315
+            ]
+          },
+          "recall": {
+            "difference": 0.0009501706928042549,
+            "interval": [
+              -0.008963993453780838,
+              0.012052734215362713
+            ]
+          }
+        }
+      }
+    }
+  },
+  "results": [
+    {
+      "seeds": 3,
+      "algorithm": "iALS 32, alpha 0.4, reg 100",
+      "ndcg@10": 0.2907300843545375,
+      "recall@10": 0.07161713515370295,
+      "precision@10": 0.2776666666666667,
+      "coverage": 0.1419005923255215,
+      "novelty_bits": 9.236477367936756,
+      "diversity": 0.5759462295799431,
+      "known_in_top": 0.06275,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 3,
+      "algorithm": "Popularity",
+      "ndcg@10": 0.17551494235940854,
+      "recall@10": 0.02875040523432925,
+      "precision@10": 0.1665,
+      "coverage": 0.003347926860674736,
+      "novelty_bits": 9.53997283041149,
+      "diversity": 0.8300135405461201,
+      "known_in_top": 0.033041666666666664,
+      "at_ceiling": 0.0
+    },
+    {
+      "seeds": 3,
+      "algorithm": "GenrePopularWeighted",
+      "ndcg@10": 0.29225372916937936,
+      "recall@10": 0.060971268906005856,
+      "precision@10": 0.2788333333333334,
+      "coverage": 0.04584084470770023,
+      "novelty_bits": 8.870657553922362,
+      "diversity": 0.41023932252162476,
+      "known_in_top": 0.05891666666666666,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 3,
+      "algorithm": "MostPopular",
+      "ndcg@10": 0.2714616958644983,
+      "recall@10": 0.050143451073350616,
+      "precision@10": 0.260125,
+      "coverage": 0.0036054596961112542,
+      "novelty_bits": 8.515401796912334,
+      "diversity": 0.5869856920749382,
+      "known_in_top": 0.08275,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 3,
+      "algorithm": "GenrePopularFilter",
+      "ndcg@10": 0.2837640818938942,
+      "recall@10": 0.055302487333671026,
+      "precision@10": 0.27420833333333333,
+      "coverage": 0.02652588204996137,
+      "novelty_bits": 8.607820199269879,
+      "diversity": 0.575052922510943,
+      "known_in_top": 0.07316666666666666,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 5,
+      "algorithm": "iALS 32, alpha 0.4, reg 100",
+      "ndcg@10": 0.3134023979662313,
+      "recall@10": 0.07437301224362476,
+      "precision@10": 0.29370833333333335,
+      "coverage": 0.1233582281740922,
+      "novelty_bits": 9.117542115017436,
+      "diversity": 0.5958308691117128,
+      "known_in_top": 0.02929166666666667,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 5,
+      "algorithm": "Popularity",
+      "ndcg@10": 0.1768447428095502,
+      "recall@10": 0.029070312220448202,
+      "precision@10": 0.16795833333333335,
+      "coverage": 0.0036054596961112542,
+      "novelty_bits": 9.548301925916581,
+      "diversity": 0.8321550966658393,
+      "known_in_top": 0.024458333333333335,
+      "at_ceiling": 0.0
+    },
+    {
+      "seeds": 5,
+      "algorithm": "GenrePopularWeighted",
+      "ndcg@10": 0.3042503217810482,
+      "recall@10": 0.062639688231937,
+      "precision@10": 0.28775,
+      "coverage": 0.045068246201390674,
+      "novelty_bits": 8.840041294048797,
+      "diversity": 0.43080649466104964,
+      "known_in_top": 0.03658333333333333,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 5,
+      "algorithm": "MostPopular",
+      "ndcg@10": 0.2785331888736631,
+      "recall@10": 0.05109896574206366,
+      "precision@10": 0.265125,
+      "coverage": 0.0038629925315477724,
+      "novelty_bits": 8.520193942635787,
+      "diversity": 0.5819120238935677,
+      "known_in_top": 0.06241666666666667,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 5,
+      "algorithm": "GenrePopularFilter",
+      "ndcg@10": 0.28838233469702473,
+      "recall@10": 0.054672624911597675,
+      "precision@10": 0.27699999999999997,
+      "coverage": 0.02240535668297708,
+      "novelty_bits": 8.569826360147472,
+      "diversity": 0.5908295568141684,
+      "known_in_top": 0.055499999999999994,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 10,
+      "algorithm": "iALS 32, alpha 0.4, reg 100",
+      "ndcg@10": 0.3492060563233975,
+      "recall@10": 0.07523864651079415,
+      "precision@10": 0.32875,
+      "coverage": 0.07107906258047901,
+      "novelty_bits": 8.795469209932905,
+      "diversity": 0.6152108678662539,
+      "known_in_top": 0.0,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 10,
+      "algorithm": "Popularity",
+      "ndcg@10": 0.17997455599611067,
+      "recall@10": 0.029729647747333506,
+      "precision@10": 0.17179166666666668,
+      "coverage": 0.004120525366984291,
+      "novelty_bits": 9.577094217370796,
+      "diversity": 0.8382230470105205,
+      "known_in_top": 0.0,
+      "at_ceiling": 0.0
+    },
+    {
+      "seeds": 10,
+      "algorithm": "GenrePopularWeighted",
+      "ndcg@10": 0.31864443551520055,
+      "recall@10": 0.06347287900640902,
+      "precision@10": 0.3015833333333333,
+      "coverage": 0.03888745815091424,
+      "novelty_bits": 8.769800741522856,
+      "diversity": 0.47438053169490463,
+      "known_in_top": 0.0,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 10,
+      "algorithm": "MostPopular",
+      "ndcg@10": 0.2955534170191523,
+      "recall@10": 0.05424647727182228,
+      "precision@10": 0.28208333333333335,
+      "coverage": 0.004120525366984291,
+      "novelty_bits": 8.528773143739805,
+      "diversity": 0.5820948555770855,
+      "known_in_top": 0.0,
+      "at_ceiling": null
+    },
+    {
+      "seeds": 10,
+      "algorithm": "GenrePopularFilter",
+      "ndcg@10": 0.29993899628219284,
+      "recall@10": 0.05583521229306614,
+      "precision@10": 0.2876666666666667,
+      "coverage": 0.01261910893638939,
+      "novelty_bits": 8.541273055112951,
+      "diversity": 0.5895006849513087,
+      "known_in_top": 0.0,
+      "at_ceiling": null
+    }
+  ],
+  "approved_on": "2026-12-30",
+  "approval_sha256": "cfe0a3ae764e2ad0ef4d8f72f8b679ae840df3f1e70659bdd82098576f9bb94b",
+  "manifest_sha256": "1dc43e9f7966783ced49e9b06f132b480e0dba79ce125f9d60414a0e7d8c01f4",
+  "commit": "54d24d2eca7704b4e483a8728ecfa481d99e2db0",
+  "starts": 1,
+  "started": "2026-12-30T00:34:17+02:00",
+  "finished": "2026-12-30T00:35:24+02:00",
+  "seconds": 67.8,
+  "model_sha256": {
+    "fold 0": "cd1302347e33b81a475ee3aa94031e78ace5ec766d5fc7420b3e24edca59a9f6",
+    "fold 1": "1d4c3cbd04a61d143d8dda8c40d56b84bc5c013b3204aaff4856ab43754af12c",
+    "fold 2": "6b7dc48f2ed30a8849fca235ca8ce34072f5e67499849f33ce5ec12e853ec2a5",
+    "fold 3": "e2d40c5e64596f17100000521bf85e035f33a14b6211c355410bac1f2b827967"
+  }
+}
