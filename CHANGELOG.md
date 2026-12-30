@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Stage 4: Research page and honest mode names
+
+- The Research page starts with what the app uses now: every mode in one plain sentence, including the fallback that runs without a learned policy or text descriptions. The results of studies v3 and v4 follow, read from `reports/ml_v3.json` and `reports/ml_v4_final.json`, with their limits. The page states that the v4 model is not in the app.
+- Mode names say what runs: without its model Adaptive is labelled as the weighted average rating and Semantic as by genre. "Popularity" is named a weighted average rating (Bayesian mean), not a number of views. Algorithms and scores are unchanged.
+- The historical +17.8% note is removed from the page; the claim stays **unverified** in the entries below.
+- `src/i18n.py` now has LF line endings only.
+
 ## Unreleased — MovieLens user IDs removed from reports
 
 - Reports no longer contain lists of MovieLens user IDs. `ml_v3.json`, `ml_v12_manifest.json`, `metrics.json` and `expanded_metrics.json` keep the number of users and the SHA-256 of the sorted IDs; no metric changed. `ml_v12_baseline.json` records the previous file hashes. Older commits and tags still contain the lists.

@@ -41,7 +41,7 @@ EN = {
     "no_signal": "No distinct genre preference yet.", "signal_note": "These explain the genre component, not the cause of a latent-factor prediction.",
     "compare_heading": "Same profile. Two approaches.", "left_model": "Left model", "right_model": "Right model",
     "overlap": "Shared titles: {count}/10", "shared": "Shared result", "rank": "Rank", "title": "Title", "reason": "Why it appears",
-    "lab_heading": "Five approaches. Measured tradeoffs.", "lab_detail": "Popularity is the reference; genres model content; ALS learns latent rating patterns; item-KNN learns movie similarity; hybrid blends signals.",
+    "lab_heading": "Five approaches. Measured tradeoffs.", "lab_detail": "The weighted average rating (Popularity) is the reference; genres model content; ALS learns latent rating patterns; item-KNN learns movie similarity; hybrid blends signals.",
     "benchmark_missing": "Run python -m scripts.evaluate to create the current benchmark.",
     "benchmark_scope": "MovieLens films only · global chronological split · {users} test users · hybrid α = {alpha}",
     "best_model": "{model} has the highest test NDCG@10 in this run. A blend does not automatically outperform its components.",
@@ -64,8 +64,8 @@ EN = {
     "reason_hybrid": "Ranked by your genre preferences and MovieLens rating patterns.",
     "reason_hybrid_quality": "Ranked by learned MovieLens rating patterns and confidence-adjusted community quality.",
     "reason_content": "Ranked by your genre preference profile.",
-    "reason_no_movie": "No movie ratings yet; using MovieLens weighted popularity.",
-    "reason_series_to_movie": "Using genres from your series ratings and MovieLens weighted popularity; no movie rating history yet.",
+    "reason_no_movie": "No movie ratings yet; using the MovieLens weighted average rating.",
+    "reason_series_to_movie": "Using genres from your series ratings and the MovieLens weighted average rating; no movie rating history yet.",
     "reason_match": "Genre match: {genres} with {title}, which you liked.",
     "reason_neutral": "No distinct genre preference yet; using community ratings.",
     "storage_failed": "Local storage is unavailable. Export your profile as JSON instead.",
@@ -114,7 +114,7 @@ UK = {
     "no_signal": "Чітких жанрових уподобань поки немає.", "signal_note": "Це пояснення жанрової частини, а не причин прогнозу моделі прихованих факторів.",
     "compare_heading": "Один профіль. Два підходи.", "left_model": "Модель ліворуч", "right_model": "Модель праворуч",
     "overlap": "Спільних назв: {count}/10", "shared": "Спільний результат", "rank": "Місце", "title": "Назва", "reason": "Чому рекомендовано",
-    "lab_heading": "П’ять підходів. Виміряні результати.", "lab_detail": "Популярність — базова модель; жанри описують зміст; ALS навчається на оцінках; item-KNN знаходить схожі фільми; hybrid поєднує сигнали.",
+    "lab_heading": "П’ять підходів. Виміряні результати.", "lab_detail": "Зважена середня оцінка (Popularity) — базова модель; жанри описують зміст; ALS навчається на оцінках; item-KNN знаходить схожі фільми; hybrid поєднує сигнали.",
     "benchmark_missing": "Запустіть python -m scripts.evaluate, щоб створити актуальне порівняння.",
     "benchmark_scope": "Лише фільми MovieLens · поділ за часом · тестових користувачів: {users} · hybrid α = {alpha}",
     "best_model": "{model} має найвищий тестовий NDCG@10 у цьому запуску. Поєднання моделей не гарантує кращого результату.",
@@ -246,7 +246,8 @@ GENRES_UK = {"unknown": "Без жанру", "Action": "Бойовик", "Advent
              "Food": "Кулінарія", "Travel": "Подорожі", "DIY": "Зроби сам", "Adult": "Для дорослих",
              "Espionage": "Шпигунський", "Supernatural": "Надприродне"}
 MODELS_UK = {"Hybrid": "Гібридна", "Collaborative": "Спільні оцінки (ALS)",
-             "Item-KNN": "Схожі фільми (KNN)", "Content-based": "За жанрами", "Popularity": "Популярність"}
+             "Item-KNN": "Схожі фільми (KNN)", "Content-based": "За жанрами", "Popularity": "Зважена середня оцінка"}
+MODELS_EN = {"Popularity": "Weighted average rating"}
 
 
 # Display-only aliases from MovieLens, TVmaze and the bundled Wikidata metadata.
@@ -287,7 +288,7 @@ def genre_name(genre, language="en"):
 
 
 def model_name(model, language="en"):
-    return MODELS_UK.get(model, model) if language == "uk" else model
+    return (MODELS_UK if language == "uk" else MODELS_EN).get(model, model)
 
 EN.update({
     "autosave": "Remember automatically",
@@ -347,9 +348,9 @@ EN.update({
  "ranking_change": "New titles in Top-10: {count}. Order may also change.", "change_scope": "Both lists use the current filters and model. This is a ranking change, not proof of better recommendations.",
  "try_feedback": "Rate a title or choose Not interested, then return here to see the actual before/after lists.",
  "benchmark_v3_scope": "{events:,} rating events · {validation} validation users · {test} independent test users · 3/5/10 seed ratings.",
- "paired_result": "Adaptive − Popularity NDCG@10: {delta:+.4f}. Paired 95% bootstrap interval: [{low:+.4f}, {high:+.4f}].",
- "evidence_positive": "This experiment supports an improvement over the popularity baseline for this cohort.",
- "evidence_uncertain": "This experiment does not establish an improvement over popularity. We keep that result visible.",
+ "paired_result": "Adaptive − Weighted average rating NDCG@10: {delta:+.4f}. Paired 95% bootstrap interval: [{low:+.4f}, {high:+.4f}].",
+ "evidence_positive": "This experiment supports an improvement over the weighted average rating (Popularity) for this cohort.",
+ "evidence_uncertain": "This experiment does not establish an improvement over the weighted average rating (Popularity). We keep that result visible.",
  "reproducibility": "Protocol and reproducibility", "download_experiment": "Download experiment metrics",
  "protocol_v3": "Global chronological 80/10/10 split. All target users’ histories are removed before training. Weights are chosen on validation only. Candidates include the full catalog and exclude seed titles; positive labels exclude all prior views. User selection uses a fixed ID hash.",
  "transfer_scope": "This is an independent MovieLens 1M experiment. Its mixing policy is transferred to the expanded application; these metrics do not measure the application catalog or series.",
@@ -371,9 +372,9 @@ UK.update({
  "ranking_change": "Нових назв у Top-10: {count}. Порядок також може змінитися.", "change_scope": "Обидва списки використовують поточні фільтри та модель. Зміна ранжування не доводить покращення якості.",
  "try_feedback": "Оцініть історію або натисніть «Не цікавить», а потім поверніться сюди для справжнього порівняння до / після.",
  "benchmark_v3_scope": "{events:,} оцінок · {validation} користувачів validation · {test} незалежного test · 3/5/10 початкових оцінок.",
- "paired_result": "Різниця Адаптивна − Популярність за NDCG@10: {delta:+.4f}. Парний 95% bootstrap-інтервал: [{low:+.4f}, {high:+.4f}].",
- "evidence_positive": "У цьому експерименті є підтвердження покращення проти популярності для цієї вибірки.",
- "evidence_uncertain": "Цей експеримент не доводить переваги над популярністю. Результат залишено видимим.",
+ "paired_result": "Різниця Адаптивна − Зважена середня оцінка за NDCG@10: {delta:+.4f}. Парний 95% bootstrap-інтервал: [{low:+.4f}, {high:+.4f}].",
+ "evidence_positive": "У цьому експерименті є підтвердження покращення проти зваженої середньої оцінки (Popularity) для цієї вибірки.",
+ "evidence_uncertain": "Цей експеримент не доводить переваги над зваженою середньою оцінкою (Popularity). Результат залишено видимим.",
  "reproducibility": "Протокол і відтворюваність", "download_experiment": "Завантажити метрики експерименту",
  "protocol_v3": "Часовий поділ 80/10/10. Усю історію цільових користувачів виключено перед навчанням. Ваги обрано лише на validation. Кандидати — весь каталог без початкових оцінених назв; позитивні мітки виключають попередні перегляди. Вибір користувачів за фіксованим хешем ID.",
  "transfer_scope": "Це незалежний експеримент MovieLens 1M. Його ваги перенесено в розширений застосунок; ці метрики не вимірюють каталог застосунку чи серіали.",

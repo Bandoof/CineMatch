@@ -244,6 +244,24 @@ def verify(
             )
             return checked
 
+        def research(page, label):
+            """The app's current behaviour comes first, then the studies and their limits."""
+            now = page.get_by_role("heading", name="Що застосунок використовує зараз", exact=True)
+            studies = page.get_by_role("heading", name="Що показали дослідження", exact=True)
+            now.wait_for()
+            studies.wait_for()
+            settled(page)
+            assert now.bounding_box()["y"] < studies.bounding_box()["y"]
+            expect(page.get_by_text("Моделі v4 у застосунку немає.", exact=False)).to_be_visible()
+            expect(page.get_by_text("17,8", exact=False)).to_have_count(0)
+            expand(page, "Точні числа v3")
+            expand(page, "Точні числа v4")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), (
+                f"{label} research overflow"
+            )
+            screenshot(page, f"{label}-research.png")
+            accessibility(page, f"{label} research")
+
         def accessibility(page, name):
             if axe_script:
                 page.keyboard.press("Escape")
@@ -444,8 +462,7 @@ def verify(
             focus["outline"] != "none" or focus["shadow"] != "none"
         )
         page.get_by_text("Дослідження", exact=True).first.click()
-        expect(page.get_by_text("Історичні +17,8% не підтверджено.", exact=False)).to_be_visible()
-        screenshot(page, "desktop-research.png")
+        research(page, "desktop")
         context.close()
         other.close()
         viewports = []
@@ -476,6 +493,10 @@ def verify(
             screenshot(small, f"{label}-details.png")
             accessibility(small, f"{label} details")
             assert small.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+            small.get_by_role("button", name="← Повернутися", exact=True).click()
+            settled(small)
+            small.get_by_text("Дослідження", exact=True).first.click()
+            research(small, label)
             viewports.append([width, height])
             responsive.close()
         version = browser.version

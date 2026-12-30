@@ -38,7 +38,7 @@ publishing. No upload or publication is authorized by these documents.
 | 02:20–02:40 | Search `Пуститися берега` / `Breaking Bad`; Details → Watchlist. | One intentional state change; explicit source metadata. |
 | 02:40–03:00 | My Library; Your demo session → Undo; repeat Watchlist if needed. | Rating/watched/watchlist distinction and reversible actions. |
 | 03:00–03:20 | Switch language to English/Ukrainian and back; briefly resize narrow viewport. | Preserved selections and responsive native controls. |
-| 03:20–03:40 | Research; show unverified +17.8% warning and archived evidence. | Engineering tests do not validate ML quality; consumed final cohort. |
+| 03:20–03:40 | Research; show what the app uses now, then the v3 and v4 results and their limits. | Engineering tests do not validate ML quality; consumed final cohort. |
 | 03:40–04:00 | Reset example; optional empty profile then reset; finish on Discover. | Visitor isolation, no account/shared SQLite; owner review/deployment approval pending. |
 
 Allow 10–20 seconds extra for questions/loading and stay within five minutes.
