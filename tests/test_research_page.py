@@ -68,6 +68,8 @@ def test_fixed_sentences_agree_with_the_recorded_reports():
     assert {conclusion(v3[n]["Collaborative"]) for n in v3} == {"unclear"}
     repeated = study("ml_v3_repro.json")["bootstrap"]["3"]["paired_vs_popularity_95"]
     assert conclusion(repeated["Adaptive"]["recall@10"]) == "unclear"
+    # "Slightly better, the interval starts barely above zero", and less so in the repeated run.
+    assert 0 < repeated["Adaptive"]["ndcg@10"][0] < v3["3"]["Adaptive"][0] < 0.005
 
     v4 = study("ml_v4_final.json")
     strong = "GenrePopularWeighted"
@@ -127,11 +129,78 @@ def test_numbers_come_from_the_report_files(open_page, tmp_path, monkeypatch):
         if row["seed_ratings"] == 3 and row["algorithm"] == "Adaptive":
             row["ndcg@10"] = 0.4321
     v4["primary"]["GenrePopularWeighted"]["ndcg"]["difference"] = 0.0765
+    repeated = study("ml_v3_repro.json")
+    repeated["generated_utc"] = "2026-11-07T10:00:00+00:00"
+    repeated["paired_ndcg_vs_popularity_95"]["3"]["Adaptive"] = [0.0012, 0.0345]
     (changed / "ml_v3.json").write_text(json.dumps(v3), encoding="utf-8")
+    (changed / "ml_v3_repro.json").write_text(json.dumps(repeated), encoding="utf-8")
     (changed / "ml_v4_final.json").write_text(json.dumps(v4), encoding="utf-8")
     monkeypatch.setattr(research_page, "REPORTS", changed)
     text = words(open_page("uk"))
     assert "0,4321" in text and "+0,0765" in text
+    assert "Повторний запуск 07.11" in text and "+0,0012 … +0,0345" in text
+
+
+@pytest.mark.parametrize(
+    "language, expected",
+    ids=["uk", "en"],
+    argvalues=[
+        (
+            "uk",
+            [
+                "Adaptive **трохи краща**: 0,0744 проти 0,0657",
+                "Нижня межа інтервалу різниці ледь вища за нуль: +0,0031",
+                "**Повторний запуск 15.11** показав меншу перевагу: 0,0736 проти 0,0657",
+                "+0,0019 … +0,0140",
+                "залежить від знімка вмісту",
+                "**не встановлено** (повторний запуск 15.11)",
+            ],
+        ),
+        (
+            "en",
+            [
+                "Adaptive is **slightly better**: 0.0744 against 0.0657",
+                "The lower end of the difference interval is barely above zero: +0.0031",
+                "The **repeated run of 15 November** showed a smaller advantage: 0.0736 against 0.0657",
+                "+0.0019 … +0.0140",
+                "depends on the content snapshot",
+                "**not established** (repeated run of 15 November)",
+            ],
+        ),
+    ],
+)
+def test_v3_advantage_is_described_as_small(open_page, language, expected):
+    text = words(open_page(language))
+    for sentence in expected:
+        assert sentence in text
+    assert "Adaptive **краща**" not in text and "Adaptive is **better**" not in text
+    assert "29.12" not in text and "December" not in text
+
+
+@pytest.mark.parametrize("damage", ["missing", "broken", "larger advantage", "no advantage"])
+def test_repeated_v3_run_is_not_described_when_it_does_not_fit(
+    open_page, tmp_path, monkeypatch, damage
+):
+    changed = tmp_path / "reports"
+    changed.mkdir()
+    for name in ("ml_v3.json", "ml_v4_final.json"):
+        shutil.copy(REPORTS / name, changed)
+    repeated = study("ml_v3_repro.json")
+    if damage == "broken":
+        del repeated["bootstrap"]
+    elif damage == "larger advantage":
+        for row in repeated["results"]:
+            if row["seed_ratings"] == 3 and row["algorithm"] == "Adaptive":
+                row["ndcg@10"] = 0.09
+    elif damage == "no advantage":
+        repeated["paired_ndcg_vs_popularity_95"]["3"]["Adaptive"] = [-0.001, 0.01]
+    if damage != "missing":
+        (changed / "ml_v3_repro.json").write_text(json.dumps(repeated), encoding="utf-8")
+    monkeypatch.setattr(research_page, "REPORTS", changed)
+    text = words(open_page("uk"))
+    assert "Звіт повторного запуску v3 зараз недоступний" in text
+    assert "меншу перевагу" not in text and "Recall@10" not in text
+    assert "0,0744 проти 0,0657" in text
 
 
 @pytest.mark.parametrize("damage", ["missing", "broken", "other verdict"])
