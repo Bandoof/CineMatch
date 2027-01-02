@@ -19,7 +19,7 @@ reset, independent visitor sessions). The free host sleeps when idle; on 2026-11
 the first visit needed a wake-up click. Preferences are synthetic and temporary.
 Catalog sources: Wikidata (CC0) and TVmaze (CC BY-SA); TMDB is disabled because its
 API terms forbid ML/AI applications ([details](docs/catalog-providers.md)).
-Tests: 388 passed, 4 skipped (local Windows, Python 3.11, 2026-12-30).
+Tests: 394 passed, 4 skipped (local Windows, Python 3.11, 2027-01-02).
 
 [Quick start / Запуск](#quick-start--швидкий-старт) ·
 [Engineering case study / Кейс](docs/portfolio-case-study.md) ·
@@ -199,7 +199,7 @@ an offline research workflow. [Implemented architecture](docs/architecture-v14.m
 
 ## Quality and measured limits / Якість і вимірювання
 
-388 local tests passed and 4 skipped (Windows, Python 3.11, 2026-12-30; three skips
+394 local tests passed and 4 skipped (Windows, Python 3.11, 2027-01-02; three skips
 need the real public pack or optional weights, and one check only applied before the
 final v4 run). Linux 3.11/3.12 and Windows 3.11, Ruff,
 configured Mypy, pre-commit, audits and CodeQL are checked. Real browser coverage
